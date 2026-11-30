@@ -1,1 +1,0 @@
-export{s as wordPoint}from"./vocab-CT5POvdx.js";
