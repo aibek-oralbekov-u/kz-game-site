@@ -1,0 +1,1 @@
+import{t as e}from"./prefs-BroXil5B.js";var t;function n(){if(t?.state!==`running`&&typeof AudioContext<`u`&&e().ambience)try{let e=t??=new AudioContext;e.state===`suspended`&&e.resume().catch(()=>{})}catch{}}export{n,t};
