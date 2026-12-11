@@ -1,0 +1,1 @@
+var e={id:`water-trip`,title:`Вода на кухне`,unlockLevel:0,order:7,issue:`issue-water-trip`,steps:[`buy-juice-water`],report:`report-father`,when:{phase:[`morning`,`day`,`evening`]},completion:{money:2,learnWords:[`water`,`shop`]},review:{status:`draft`,note:`KZ-31e: каталог KZ-31-quests §5 на цепочках 20 локаций; черновик.`}};export{e as default};

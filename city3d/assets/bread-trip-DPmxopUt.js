@@ -1,0 +1,1 @@
+var e={id:`bread-trip`,title:`Хлеб закончился`,unlockLevel:0,order:3,issue:`issue-bread-trip`,steps:[`buy-juice-bread`],report:`report-father`,when:{phase:[`morning`,`day`]},completion:{money:2,learnWords:[`bread`,`shop`]},review:{status:`draft`,note:`KZ-31e: каталог KZ-31-quests §5 на цепочках 20 локаций; черновик.`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={id:`apples-trip`,title:`Яблоки на весах`,unlockLevel:0,order:2,issue:`issue-apples-trip`,steps:[`magazin-weigh`],report:`report-father`,when:{phase:[`morning`,`day`,`evening`]},completion:{money:2,learnWords:[`b-apple`]},review:{status:`draft`,note:`KZ-31e-2: каталог KZ-31e (новые задания отца на 44 локациях); черновик.`}};export{e as default};

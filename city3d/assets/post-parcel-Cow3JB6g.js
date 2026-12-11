@@ -1,0 +1,1 @@
+var e={id:`post-parcel`,title:`Посылка и молоко`,unlockLevel:2,order:207,issue:`issue-post-parcel`,steps:[`pochta-main`,`buy-juice-milk`],report:`report-father`,when:{phase:[`morning`,`day`,`evening`]},completion:{money:3,learnWords:[`a-post`,`milk`]},review:{status:`draft`,note:`KZ-31e: каталог KZ-31-quests §5 на цепочках 20 локаций; черновик.`}};export{e as default};

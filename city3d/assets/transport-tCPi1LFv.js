@@ -1,0 +1,1 @@
+import{t as e}from"./catalog-COTSnbLV.js";import{t}from"./interiors-d-YFpwWpID.js";function n(n,r){let i=new Set(n.places.map(e=>e.id));return{destinations:[...e].filter(e=>!i.has(e)&&e!==`taksi`).map(e=>({id:e,title:t.labels[e]})),open:r}}export{n as worldTransportBridge};

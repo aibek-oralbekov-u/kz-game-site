@@ -1,0 +1,1 @@
+var e={id:`pool-by-bus`,title:`Бассейн на автобусе`,unlockLevel:3,order:307,issue:`issue-pool-by-bus`,steps:[`buy-juice-water`,`avtobus-center`,`bassein-main`],report:`report-father`,when:{phase:[`morning`,`day`]},completion:{money:5,learnWords:[`bus`,`water`]},review:{status:`draft`,note:`KZ-31e: каталог KZ-31-quests §5 на цепочках 20 локаций; черновик.`}};export{e as default};

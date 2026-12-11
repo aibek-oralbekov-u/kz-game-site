@@ -1,0 +1,1 @@
+var e={id:`milk-trip`,title:`Молоко к чаю`,unlockLevel:0,order:5,issue:`issue-milk-trip`,steps:[`buy-juice-milk`],report:`report-father`,when:{phase:[`morning`,`day`,`evening`]},completion:{money:2,learnWords:[`milk`,`shop`]},review:{status:`draft`,note:`KZ-31e: каталог KZ-31-quests §5 на цепочках 20 локаций; черновик.`}};export{e as default};

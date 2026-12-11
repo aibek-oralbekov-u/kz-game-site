@@ -1,1 +1,0 @@
-import{t as e}from"./rolldown-runtime-DK3Fl9T5.js";var t=e({default:()=>n}),n=`/city3d/assets/body_blueA-yGn8dU6d.png`;export{t as n,n as t};

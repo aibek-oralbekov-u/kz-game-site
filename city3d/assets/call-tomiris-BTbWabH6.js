@@ -1,0 +1,1 @@
+var e={id:`call-tomiris`,title:`Позвать Томирис со двора`,unlockLevel:0,order:4,issue:`issue-call-tomiris`,steps:[`dvor-call-tomiris`],report:`report-father`,when:{phase:[`day`,`evening`]},completion:{money:2,learnWords:[`kz19-f-tomiris`,`home`]},review:{status:`draft`,note:`KZ-31e: каталог KZ-31-quests §5 на цепочках 20 локаций; черновик.`}};export{e as default};

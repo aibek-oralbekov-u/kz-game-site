@@ -1,0 +1,1 @@
+#city-ride{z-index:4;right:max(24px, env(safe-area-inset-right));bottom:max(228px, calc(env(safe-area-inset-bottom) + 218px));touch-action:manipulation;width:64px;height:58px;padding:0;font-size:30px;position:absolute}@media (orientation:landscape) and (height<=500px){#city-ride{bottom:188px}}

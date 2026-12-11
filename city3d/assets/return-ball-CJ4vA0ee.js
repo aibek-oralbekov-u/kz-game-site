@@ -1,0 +1,1 @@
+var e={id:`return-ball`,title:`Вернуть мяч соседям`,unlockLevel:0,order:6,issue:`issue-return-ball`,steps:[`dvor-placeholder-v2`],report:`report-father`,when:{phase:[`day`,`evening`]},completion:{money:2,learnWords:[`ball`]},review:{status:`draft`,note:`KZ-31e: каталог KZ-31-quests §5 на цепочках 20 локаций; черновик.`}};export{e as default};
