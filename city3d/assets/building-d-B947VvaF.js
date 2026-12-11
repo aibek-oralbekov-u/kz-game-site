@@ -1,0 +1,1 @@
+var e=`/city3d/assets/building-d-DOzoL1-4.glb`;export{e as default};

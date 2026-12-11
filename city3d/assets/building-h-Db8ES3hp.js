@@ -1,0 +1,1 @@
+var e=`/city3d/assets/building-h-BtNWN4_a.glb`;export{e as default};

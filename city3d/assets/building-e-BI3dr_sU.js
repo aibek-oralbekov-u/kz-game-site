@@ -1,0 +1,1 @@
+var e=`/city3d/assets/building-e-CejR-Usj.glb`;export{e as default};

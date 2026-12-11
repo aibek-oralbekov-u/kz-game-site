@@ -1,0 +1,1 @@
+var e=`/city3d/assets/low-detail-building-a-CDPNYNK2.glb`;export{e as default};

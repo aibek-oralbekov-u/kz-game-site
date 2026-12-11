@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' ws:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#95d8fc">
+  <title></title>
+  <script type="module" crossorigin src="/city3d/assets/city3d-Dzku14DZ.js"></script>
+  <link rel="modulepreload" crossorigin href="/city3d/assets/rolldown-runtime-DK3Fl9T5.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/character-e-BeAfWSmN.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/arm_blueA-DCYkre4w.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/arm_greenA-CR1B5Ivd.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/arm_yellowA-zWdD1LS9.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/body_blueA-D7qKtipg.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/body_greenB-D7uyFbCN.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/body_yellowC-BN08YPk9.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/eye_closed_happy-D-MEd2Qr.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/eye_human_blue-DoDCE8RZ.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/eye_human_green-DW91Y8np.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/leg_blueA-B3zbCduH.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/leg_greenA-H9_EaWcj.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/leg_yellowA-C-pSMgXH.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/mouthA-DdYln3Lq.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/preload-helper-CuXTKzP0.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/assets-DN2gs1-m.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/map-BVHqP5Wl.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/movement-DBurAwfo.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/street-BK58_FZF.js">
+  <link rel="modulepreload" crossorigin href="/city3d/assets/engine-B-KPL6Bp.js">
+  <link rel="stylesheet" crossorigin href="/city3d/assets/city3d-DSt1P4gH.css">
+</head>
+<body>
+  <main id="demo" data-label="walk">
+    <header><h1 id="title" data-ui="city"></h1><p id="hint" data-ui="loading" role="status"></p></header>
+    <div id="joystick" data-label="movement" role="group"><span id="stick"></span></div>
+    <div id="camera-joystick" data-label="camera" role="group"><span id="camera-stick"></span></div>
+    <p id="traffic-warning" role="status" hidden data-ui="traffic"></p>
+    <button id="enter" hidden data-ui="enter"></button>
+    <button id="exit" hidden data-ui="exit"></button>
+    <button id="talk" hidden data-ui="talk"></button>
+    <p id="purchase" role="status" hidden data-ui="purchased"></p>
+    <aside id="dialogue" data-label="dialogue" hidden>
+      <h2 id="brief" hidden></h2><p id="reply" aria-live="polite"></p><div id="choices"></div>
+      <button id="next" hidden data-ui="next"></button>
+    </aside>
+    <aside id="map-panel" data-label="map"><canvas id="minimap" data-label="position" width="240" height="240"></canvas><p id="legend"></p></aside>
+    <div id="credits"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL</a> · <a href="/" data-ui="game"></a></div>
+    <footer><span data-ui="controls"></span><output id="fps" hidden></output></footer>
+  </main>
+</body>
+</html>

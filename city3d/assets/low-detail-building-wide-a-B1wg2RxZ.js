@@ -1,0 +1,1 @@
+var e=`/city3d/assets/low-detail-building-wide-a-Cm8CF3S9.glb`;export{e as default};

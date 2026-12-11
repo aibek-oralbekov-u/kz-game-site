@@ -1,0 +1,1 @@
+var e=`/city3d/assets/texture-e-CF3-AypT.png`,t=`/city3d/assets/character-e-B0gUVkzv.glb`;export{e as n,t};
