@@ -126,12 +126,12 @@
       "assets/character-e-B0gUVkzv.glb"
     ]
   },
-  "_commands-2CxWx1gz.js": {
-    "file": "assets/commands-2CxWx1gz.js",
+  "_commands-DzoxdA6t.js": {
+    "file": "assets/commands-DzoxdA6t.js",
     "name": "commands",
     "imports": [
       "_rolldown-runtime-DK3Fl9T5.js",
-      "_visit-BZBrFmaU.js"
+      "_visit-DF77UDhf.js"
     ]
   },
   "_dom-BAZ993EA.js": {
@@ -211,8 +211,8 @@
       "assets/splash-portrait-Cx7lrF6W.webp"
     ]
   },
-  "_engine-B-KPL6Bp.js": {
-    "file": "assets/engine-B-KPL6Bp.js",
+  "_engine-Dv_lTrqp.js": {
+    "file": "assets/engine-Dv_lTrqp.js",
     "name": "engine",
     "assets": [
       "assets/pcm-worklet-BKv0oORP.js"
@@ -304,6 +304,13 @@
     "file": "assets/rolldown-runtime-DK3Fl9T5.js",
     "name": "rolldown-runtime"
   },
+  "_routes-DzXElOAj.js": {
+    "file": "assets/routes-DzXElOAj.js",
+    "name": "routes",
+    "imports": [
+      "_visit-DF77UDhf.js"
+    ]
+  },
   "_street-BK58_FZF.js": {
     "file": "assets/street-BK58_FZF.js",
     "name": "street",
@@ -312,12 +319,12 @@
       "_assets-DN2gs1-m.js"
     ]
   },
-  "_visit-BZBrFmaU.js": {
-    "file": "assets/visit-BZBrFmaU.js",
+  "_visit-DF77UDhf.js": {
+    "file": "assets/visit-DF77UDhf.js",
     "name": "visit"
   },
   "city3d.html": {
-    "file": "assets/city3d-Dzku14DZ.js",
+    "file": "assets/city3d-hXBVcg3a.js",
     "name": "city3d",
     "src": "city3d.html",
     "isEntry": true,
@@ -328,7 +335,7 @@
       "_preload-helper-CuXTKzP0.js",
       "_movement-DBurAwfo.js",
       "_street-BK58_FZF.js",
-      "_engine-B-KPL6Bp.js"
+      "_engine-Dv_lTrqp.js"
     ],
     "dynamicImports": [
       "_street-BK58_FZF.js",
@@ -352,20 +359,21 @@
       "_leg_yellowA-C-pSMgXH.js",
       "_mouthA-DdYln3Lq.js",
       "src/city3d/quests/runtime.ts",
+      "src/city3d/transport/runtime.ts",
       "src/city3d/props.ts",
       "src/play3d/crowd.ts",
       "src/city3d/interior.ts",
       "virtual:kz-content/pack/magazin"
     ],
     "css": [
-      "assets/city3d-DSt1P4gH.css"
+      "assets/city3d-BalBpw5G.css"
     ],
     "assets": [
-      "assets/home-C7RbC5yM.json"
+      "assets/home-n6GSjz0u.json"
     ]
   },
   "city3d/home.json": {
-    "file": "assets/home-C7RbC5yM.json",
+    "file": "assets/home-n6GSjz0u.json",
     "src": "city3d/home.json"
   },
   "content/dictionary/morphemes-kz2c-a.json": {
@@ -32564,7 +32572,7 @@
     "src": "play3d-assets/kenney/monster-builder-pack/mouthA.png"
   },
   "src/city3d/interior.ts": {
-    "file": "assets/interior-D69dBncn.js",
+    "file": "assets/interior-CAhNf-is.js",
     "name": "interior",
     "src": "src/city3d/interior.ts",
     "isDynamicEntry": true,
@@ -32598,7 +32606,7 @@
     ]
   },
   "src/city3d/props.ts": {
-    "file": "assets/props-BQ-s3gju.js",
+    "file": "assets/props-BXH7fJ3e.js",
     "name": "props",
     "src": "src/city3d/props.ts",
     "isDynamicEntry": true,
@@ -32609,7 +32617,7 @@
     ]
   },
   "src/city3d/quests/home.ts": {
-    "file": "assets/home-SQNj2uFr.js",
+    "file": "assets/home-BTinYspk.js",
     "name": "home",
     "src": "src/city3d/quests/home.ts",
     "isDynamicEntry": true,
@@ -32620,45 +32628,80 @@
     ]
   },
   "src/city3d/quests/runtime.ts": {
-    "file": "assets/runtime-9qKI9sGT.js",
+    "file": "assets/runtime-BHyKeyJT.js",
     "name": "runtime",
     "src": "src/city3d/quests/runtime.ts",
     "isDynamicEntry": true,
     "imports": [
       "src/content/runtime.ts",
-      "_visit-BZBrFmaU.js",
-      "_commands-2CxWx1gz.js",
+      "_visit-DF77UDhf.js",
+      "_commands-DzoxdA6t.js",
       "city3d.html",
       "_map-BVHqP5Wl.js",
-      "_engine-B-KPL6Bp.js"
+      "_routes-DzXElOAj.js",
+      "_engine-Dv_lTrqp.js"
     ],
     "css": [
       "assets/runtime-uMVCYU-u.css"
     ]
   },
   "src/city3d/scene2d-view.ts": {
-    "file": "assets/scene2d-view-DWuMEd7F.js",
+    "file": "assets/scene2d-view-GRIJJ5bw.js",
     "name": "scene2d-view",
     "src": "src/city3d/scene2d-view.ts",
     "isDynamicEntry": true,
     "imports": [
       "_dom-BAZ993EA.js",
-      "_visit-BZBrFmaU.js",
-      "_engine-B-KPL6Bp.js",
+      "_visit-DF77UDhf.js",
+      "_engine-Dv_lTrqp.js",
       "_preload-helper-CuXTKzP0.js",
       "city3d.html"
     ],
     "dynamicImports": [
       "src/content/runtime.ts",
       "src/game/actions.ts",
-      "_commands-2CxWx1gz.js"
+      "_commands-DzoxdA6t.js"
     ],
     "css": [
-      "assets/scene2d-view-C8OhjJ0a.css"
+      "assets/scene2d-view-Bf_MeA0g.css"
+    ]
+  },
+  "src/city3d/transport/runtime.ts": {
+    "file": "assets/runtime-CZCmCvAN.js",
+    "name": "runtime",
+    "src": "src/city3d/transport/runtime.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_map-BVHqP5Wl.js",
+      "city3d.html",
+      "_assets-DN2gs1-m.js",
+      "src/content/runtime.ts",
+      "_visit-DF77UDhf.js",
+      "_commands-DzoxdA6t.js",
+      "_engine-Dv_lTrqp.js",
+      "_routes-DzXElOAj.js",
+      "_movement-DBurAwfo.js",
+      "_preload-helper-CuXTKzP0.js"
+    ],
+    "dynamicImports": [
+      "src/city3d/transport/vehicle.ts"
+    ],
+    "css": [
+      "assets/runtime-TaiByqOp.css"
+    ]
+  },
+  "src/city3d/transport/vehicle.ts": {
+    "file": "assets/vehicle-DGLz6EM_.js",
+    "name": "vehicle",
+    "src": "src/city3d/transport/vehicle.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_assets-DN2gs1-m.js",
+      "city3d.html"
     ]
   },
   "src/content/runtime.ts": {
-    "file": "assets/runtime-BumNyxcy.js",
+    "file": "assets/runtime-mfrYWsl3.js",
     "name": "runtime",
     "src": "src/content/runtime.ts",
     "isDynamicEntry": true,
@@ -32666,7 +32709,7 @@
       "_rolldown-runtime-DK3Fl9T5.js",
       "city3d.html",
       "_preload-helper-CuXTKzP0.js",
-      "_visit-BZBrFmaU.js"
+      "_visit-DF77UDhf.js"
     ],
     "dynamicImports": [
       "virtual:kz-content/pack/aeroport",
@@ -32764,14 +32807,14 @@
     ]
   },
   "src/game/actions.ts": {
-    "file": "assets/actions-C8hfNf5w.js",
+    "file": "assets/actions-M4RR3vZ5.js",
     "name": "actions",
     "src": "src/game/actions.ts",
     "isDynamicEntry": true,
     "imports": [
       "src/content/runtime.ts",
-      "_visit-BZBrFmaU.js",
-      "_commands-2CxWx1gz.js",
+      "_visit-DF77UDhf.js",
+      "_commands-DzoxdA6t.js",
       "_preload-helper-CuXTKzP0.js"
     ],
     "dynamicImports": [
@@ -32780,16 +32823,16 @@
     ]
   },
   "src/game/look.ts": {
-    "file": "assets/look-DP8gEouk.js",
+    "file": "assets/look-r7916Imi.js",
     "name": "look",
     "src": "src/game/look.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_commands-2CxWx1gz.js"
+      "_commands-DzoxdA6t.js"
     ]
   },
   "src/play3d/crowd.ts": {
-    "file": "assets/crowd-CBAMDabl.js",
+    "file": "assets/crowd-BdL-3_zm.js",
     "name": "crowd",
     "src": "src/play3d/crowd.ts",
     "isDynamicEntry": true,
@@ -32814,12 +32857,12 @@
     ]
   },
   "src/ui/hold-button.ts": {
-    "file": "assets/hold-button-BKQrk5ON.js",
+    "file": "assets/hold-button-Bvgx5QQz.js",
     "name": "hold-button",
     "src": "src/ui/hold-button.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_engine-B-KPL6Bp.js",
+      "_engine-Dv_lTrqp.js",
       "_dom-BAZ993EA.js"
     ]
   },
