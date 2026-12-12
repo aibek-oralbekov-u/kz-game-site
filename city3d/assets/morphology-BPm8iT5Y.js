@@ -1,0 +1,1 @@
+import{s as e}from"./model-CmO1ltS_.js";function t(e){return e.normalize(`NFC`).toLowerCase().replace(/[\p{P}\p{S}]/gu,` `).replace(/\s+/gu,` `).trim()}function n(e){let n=t(e);return n?n.split(` `):[]}function r(t,n){return t.morphemes.length>0&&t.morphemes.every(t=>(typeof n==`function`?n(t.ref):e(n).get(t.ref))?.placeholder===!0)}export{t as n,n as r,r as t};
