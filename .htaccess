@@ -1,0 +1,7 @@
+# KZ-77: pages and version files are revalidated on every visit; hashed assets keep nginx's long cache.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html?|json|webmanifest)$|^(sw\.js|VERSION)$">
+    Header set Cache-Control "no-cache"
+    Header unset Expires
+  </FilesMatch>
+</IfModule>

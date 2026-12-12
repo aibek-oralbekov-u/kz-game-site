@@ -1,0 +1,1 @@
+export{s as homeSpawn}from"./main-DyVNCM-R.js";
