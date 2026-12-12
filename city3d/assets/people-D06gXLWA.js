@@ -1,0 +1,1 @@
+export{ot as createPerson}from"./main-ljPHl93V.js";
