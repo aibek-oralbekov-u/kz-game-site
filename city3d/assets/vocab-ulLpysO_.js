@@ -1,0 +1,1 @@
+export{g as wordPoint}from"./main-DAeB-5vN.js";

@@ -1,0 +1,15 @@
+{
+  "name": "3D-қала",
+  "short_name": "3D-қала",
+  "id": "/city3d/city3d.html",
+  "start_url": "/city3d/city3d.html",
+  "scope": "/city3d/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0e1220",
+  "theme_color": "#0e1220",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
