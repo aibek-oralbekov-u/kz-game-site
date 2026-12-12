@@ -1,5 +1,5 @@
 const PREFIX = 'kz-game-shell-';
-const CACHE = `${PREFIX}0d741d752dda`;
+const CACHE = `${PREFIX}16baa39a4dd5`;
 const RUNTIME_CACHE = 'kz-game-runtime';
 const META_CACHE = 'kz-game-meta';
 const CURRENT_MANIFEST = '/current-asset-manifest.json';
@@ -180,7 +180,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   const navigation = request.mode === 'navigate';
   // City pages and assets are independent of the 2D shell and its caches.
-  if (url.pathname === '/city3d' || url.pathname.startsWith('/city3d/')) return;
+  if (url.pathname === '/city3d' || url.pathname === '/city3d.html' || url.pathname.startsWith('/city3d/')) return;
   if (navigation && (url.pathname === '/voice-test' || url.pathname.startsWith('/voice-test/') || url.pathname === '/voice-test.html')) return;
   if (!navigation && !PRECACHE.includes(url.pathname) && !url.pathname.startsWith('/assets/') && !ambience(url.pathname)) return;
   if (!navigation && (request.credentials === 'include' || request.headers.has('Authorization'))) return;

@@ -1,0 +1,1 @@
+export{m as wordPoint}from"./main-4UTmOmzB.js";
