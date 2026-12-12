@@ -1,0 +1,1 @@
+export{v as wordPoint}from"./main-DbB4VHOV.js";

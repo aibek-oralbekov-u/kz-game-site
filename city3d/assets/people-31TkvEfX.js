@@ -1,0 +1,1 @@
+export{ft as createPerson}from"./main-DbB4VHOV.js";
