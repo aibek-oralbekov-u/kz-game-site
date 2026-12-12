@@ -1,0 +1,1 @@
+export{v as wordPoint}from"./main-Dgp2PSnF.js";

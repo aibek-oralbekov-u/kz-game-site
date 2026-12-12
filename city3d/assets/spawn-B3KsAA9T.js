@@ -1,0 +1,1 @@
+export{C as homeSpawn}from"./main-Dgp2PSnF.js";
