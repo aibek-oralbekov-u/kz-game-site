@@ -1,0 +1,1 @@
+export{m as wordPoint}from"./main-B4VD-No3.js";

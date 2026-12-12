@@ -1,0 +1,1 @@
+export{g as homeSpawn}from"./main-B4VD-No3.js";

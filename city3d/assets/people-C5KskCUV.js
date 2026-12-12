@@ -1,0 +1,1 @@
+export{st as createPerson}from"./main-B4VD-No3.js";

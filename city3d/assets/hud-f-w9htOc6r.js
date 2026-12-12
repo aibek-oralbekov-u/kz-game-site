@@ -1,0 +1,1 @@
+var e={review:{status:`draft`,source:`docs/KZ-73-f-texts.tsv`,note:`Verbatim HUD specification; pending native-speaker review.`},text:{task:`ТАПСЫРМА`,listen:`Қайта тыңдау`,microphone:`Дауыспен жауап беру`,map:`Картаны ашу`,movement:`Жүру джойстигі`,camera:`Камера джойстигі`}};export{e as t};
