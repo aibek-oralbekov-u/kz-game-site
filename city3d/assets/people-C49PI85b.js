@@ -1,0 +1,1 @@
+export{ft as createPerson}from"./main-C1aT0zoY.js";
