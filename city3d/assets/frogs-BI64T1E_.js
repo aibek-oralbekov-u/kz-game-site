@@ -1,0 +1,1 @@
+var e=`/city3d/assets/frogs-v_1kLozj.glb`;export{e as t};

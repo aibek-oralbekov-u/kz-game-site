@@ -1,0 +1,1 @@
+export{nt as createPerson}from"./main-Wz05ZZNL.js";
