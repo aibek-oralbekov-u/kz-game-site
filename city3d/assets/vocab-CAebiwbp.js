@@ -1,0 +1,1 @@
+export{v as wordPoint}from"./main-Be_EVuoV.js";
