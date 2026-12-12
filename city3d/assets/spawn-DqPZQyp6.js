@@ -1,0 +1,1 @@
+export{g as homeSpawn}from"./main-CVeIo2YZ.js";
