@@ -1,0 +1,1 @@
+export{ut as createPerson}from"./main-B61lCm2T.js";

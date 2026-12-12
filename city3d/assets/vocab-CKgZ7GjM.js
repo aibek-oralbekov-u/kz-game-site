@@ -1,0 +1,1 @@
+export{g as wordPoint}from"./main-B61lCm2T.js";
