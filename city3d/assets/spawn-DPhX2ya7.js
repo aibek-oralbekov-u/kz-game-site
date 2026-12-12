@@ -1,0 +1,1 @@
+export{b as homeSpawn}from"./main-DLGGBP8B.js";

@@ -1,0 +1,1 @@
+import{yt as e}from"./conditions-jJCGXCPW.js";function t(e,t){return e.world[t]?.paid??[]}function n(n,r,i,a){return!a.pay||t(r,i).includes(a.pay)?0:e(n.economy,a.pay)}export{n,t};

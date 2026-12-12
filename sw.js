@@ -1,5 +1,5 @@
 const PREFIX = 'kz-game-shell-';
-const CACHE = `${PREFIX}c702f6c4706c`;
+const CACHE = `${PREFIX}787ebf47e155`;
 const RUNTIME_CACHE = 'kz-game-runtime';
 const META_CACHE = 'kz-game-meta';
 const CURRENT_MANIFEST = '/current-asset-manifest.json';
@@ -119,7 +119,7 @@ self.addEventListener('activate', event => {
         }
         await caches.delete(key);
       }
-      return { current, meta, previousManifest, runtime, visitedPacks };
+      return { current, meta, previousManifest, runtime, visitedPacks, refreshEntrance: !!rotate };
     } finally { await self.clients.claim(); }
   })();
   event.waitUntil(activation);
@@ -127,6 +127,16 @@ self.addEventListener('activate', event => {
   void activation.then(async state => {
     if (!state) return;
     const { current, meta, previousManifest, runtime, visitedPacks } = state;
+    // QA-243: an old cached entry may run JS that predates automatic updates.
+    // Replace only the unrouted entrance, once per manifest rotation, after claim.
+    if (state.refreshEntrance) {
+      for (const client of await self.clients.matchAll({ type: 'window' })) {
+        const url = new URL(client.url);
+        if ((url.pathname === '/' || url.pathname === '/index.html') && !url.hash) {
+          try { await client.navigate(client.url); } catch { /* A closed tab needs no refresh. */ }
+        }
+      }
+    }
     let full;
     try {
       const response = await fetch(localRequest(FULL_MANIFEST));
@@ -189,9 +199,21 @@ self.addEventListener('fetch', event => {
     const runtime = await caches.open(RUNTIME_CACHE);
     const engineNavigation = navigation && (url.pathname === '/voice-engine/' || url.pathname === '/voice-engine.html');
     const cached = await shell.match(navigation ? (engineNavigation ? '/voice-engine/' : '/') : cacheKey(url)) || (!navigation && await runtime.match(cacheKey(url)));
+    // KZ-83-B / QA-243: deployed HTML wins on the very first navigation.
+    // Keep the installed HTML intact for a coherent offline shell/import graph.
+    if (navigation) {
+      let timer;
+      try {
+        const response = await Promise.race([
+          fetch(new Request(request, { cache: 'no-store' })),
+          new Promise(resolve => { timer = setTimeout(() => resolve(null), 3000); }),
+        ]);
+        return response && accepted(response) ? response : cached || Response.error();
+      } catch { return cached || Response.error(); }
+      finally { clearTimeout(timer); }
+    }
     if (cached) return cached;
     try {
-      if (navigation) return await fetch(request);
       // Static assets are downloaded without credentials and cached only after inspection.
       const response = await fetch(new Request(request, { credentials: 'omit', mode: 'same-origin', redirect: 'error' }));
       if (response.status === 200 && (response.type === 'basic' || response.type === 'default')) {
