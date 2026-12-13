@@ -1,0 +1,1 @@
+var e=(e,t)=>fetch(e,{credentials:`omit`,mode:`same-origin`,redirect:`error`,signal:t});async function t(t,n=e){let r=await n(t.texts);if(!r.ok)throw Error(`Location texts unavailable: ${t.pack.locationId}`);let i=await r.json();return{...t.pack,...i}}export{e as n,t};

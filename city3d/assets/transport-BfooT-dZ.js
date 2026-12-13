@@ -1,0 +1,1 @@
+function e(e,t,n){return{destinations:e.places.filter(e=>![`avtobus`,`taksi`].includes(e.id)),open:t,street:n}}export{e as worldTransportBridge};

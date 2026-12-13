@@ -1,0 +1,1 @@
+var e=`/city3d/assets/center-ReL_P9du.json`;export{e as default};
