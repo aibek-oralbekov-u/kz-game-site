@@ -31861,7 +31861,7 @@
     "src": "content/stickers/words-50.webp"
   },
   "index.html": {
-    "file": "assets/game-DyicQ61N.js",
+    "file": "assets/game-4sQRbFNL.js",
     "name": "game",
     "src": "index.html",
     "isEntry": true,
@@ -32500,7 +32500,7 @@
     ]
   },
   "src/ui/screens/mode.ts": {
-    "file": "assets/mode-DSe6uDZ8.js",
+    "file": "assets/mode-Bt_DBo7x.js",
     "name": "mode",
     "src": "src/ui/screens/mode.ts",
     "isDynamicEntry": true,

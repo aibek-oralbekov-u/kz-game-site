@@ -1,0 +1,1 @@
+export{h as homeSpawn}from"./main-BhTE33Fd.js";
