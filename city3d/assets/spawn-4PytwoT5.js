@@ -1,0 +1,1 @@
+export{h as homeSpawn}from"./main-CtQL1x0i.js";
