@@ -1,0 +1,1 @@
+import{St as e}from"./main-Ca1m_QgX.js";var t=`/city3d/assets/index-C6z9NScs.json`,n=n=>e(t,n);export{n as loadFullCityIndex};

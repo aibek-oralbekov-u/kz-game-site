@@ -1,0 +1,1 @@
+export{Q as createPerson}from"./main-Ca1m_QgX.js";
