@@ -1,0 +1,1 @@
+export{$ as createPerson}from"./main-CLU8muuI.js";

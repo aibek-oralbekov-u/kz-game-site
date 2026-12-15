@@ -1,0 +1,1 @@
+var e=`/city3d/assets/south-lHz-gTru.json`;export{e as default};
