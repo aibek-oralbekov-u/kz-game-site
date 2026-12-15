@@ -1,0 +1,1 @@
+export{$ as createPerson}from"./main-ChW2QfSG.js";
