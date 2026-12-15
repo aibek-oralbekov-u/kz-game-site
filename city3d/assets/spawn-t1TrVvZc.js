@@ -1,0 +1,1 @@
+export{v as homeSpawn}from"./main-v5s_nR4B.js";

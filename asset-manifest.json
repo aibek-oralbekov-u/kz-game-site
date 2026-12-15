@@ -15,8 +15,8 @@
       "_dom-DJ63_8mK.js"
     ]
   },
-  "_budget-CdoIaci3.js": {
-    "file": "assets/budget-CdoIaci3.js",
+  "_budget-D0NERPxh.js": {
+    "file": "assets/budget-D0NERPxh.js",
     "name": "budget",
     "imports": [
       "_clock-CFW8LiNG.js",
@@ -159,15 +159,15 @@
       "_protocol-OMAyVYds.js"
     ]
   },
-  "_extra-BACZenFv.js": {
-    "file": "assets/extra-BACZenFv.js",
+  "_extra-C28cZISM.js": {
+    "file": "assets/extra-C28cZISM.js",
     "name": "extra",
     "imports": [
       "_rolldown-runtime-DK3Fl9T5.js",
       "_preload-helper-BLdHbfdN.js",
       "_daily-chip-CCfU5xe6.js",
       "_review-cards-C8q5-Pj3.js",
-      "_path-data-CXDwrhtz.js",
+      "_path-data-KgH1NLXO.js",
       "_profile-tYFT-_WU.js",
       "_clock-CFW8LiNG.js",
       "_dom-DJ63_8mK.js",
@@ -201,12 +201,12 @@
     "file": "assets/install-prompt-B4wi-vUg.js",
     "name": "install-prompt"
   },
-  "_lifecycle-XnrZQV-b.js": {
-    "file": "assets/lifecycle-XnrZQV-b.js",
+  "_lifecycle-Cp5LnK4j.js": {
+    "file": "assets/lifecycle-Cp5LnK4j.js",
     "name": "lifecycle",
     "imports": [
       "_dom-DJ63_8mK.js",
-      "_extra-BACZenFv.js",
+      "_extra-C28cZISM.js",
       "_progression-B3YEtwU3.js",
       "_normalize-BPrxdVmg.js",
       "_match-C6S7lbw8.js"
@@ -276,8 +276,8 @@
       "assets/outfit-winter-D6R_RUm2.webp"
     ]
   },
-  "_path-data-CXDwrhtz.js": {
-    "file": "assets/path-data-CXDwrhtz.js",
+  "_path-data-KgH1NLXO.js": {
+    "file": "assets/path-data-KgH1NLXO.js",
     "name": "path-data",
     "imports": [
       "_motivation-C2hmzub3.js",
@@ -285,7 +285,7 @@
       "_util-4G5MM356.js",
       "_clock-CFW8LiNG.js",
       "_progression-B3YEtwU3.js",
-      "_budget-CdoIaci3.js",
+      "_budget-D0NERPxh.js",
       "_review-DtTktLSz.js",
       "_diary-Dvw2eVXG.js",
       "_stickers-BU1oBWWr.js",
@@ -315,12 +315,8 @@
     "file": "assets/preload-helper-BLdHbfdN.js",
     "name": "preload-helper"
   },
-  "_profile-DxBsqy2p.css": {
-    "file": "assets/profile-DxBsqy2p.css",
-    "src": "_profile-DxBsqy2p.css"
-  },
-  "_profile-_2ydoNJ0.js": {
-    "file": "assets/profile-_2ydoNJ0.js",
+  "_profile-DKU6ORG6.js": {
+    "file": "assets/profile-DKU6ORG6.js",
     "name": "profile",
     "imports": [
       "_profile-tYFT-_WU.js"
@@ -328,6 +324,10 @@
     "css": [
       "assets/profile-DxBsqy2p.css"
     ]
+  },
+  "_profile-DxBsqy2p.css": {
+    "file": "assets/profile-DxBsqy2p.css",
+    "src": "_profile-DxBsqy2p.css"
   },
   "_profile-tYFT-_WU.js": {
     "file": "assets/profile-tYFT-_WU.js",
@@ -419,8 +419,8 @@
       "_dom-DJ63_8mK.js"
     ]
   },
-  "_view-1Ripupai.js": {
-    "file": "assets/view-1Ripupai.js",
+  "_view-CahP_n4w.js": {
+    "file": "assets/view-CahP_n4w.js",
     "name": "view",
     "imports": [
       "_voiceover-BaVdV-xU.js",
@@ -429,8 +429,8 @@
       "_prefs-BroXil5B.js",
       "_diary-Dvw2eVXG.js",
       "_dom-DJ63_8mK.js",
-      "_extra-BACZenFv.js",
-      "_words-list-Chm4xCo9.js"
+      "_extra-C28cZISM.js",
+      "_words-list-B_eGR71J.js"
     ],
     "css": [
       "assets/view-Co2vNmns.css"
@@ -465,13 +465,13 @@
       "assets/vosk-INNAC7fz.js"
     ]
   },
-  "_word-card-r5HLoeQ6.js": {
-    "file": "assets/word-card-r5HLoeQ6.js",
+  "_word-card-BMyw2B5c.js": {
+    "file": "assets/word-card-BMyw2B5c.js",
     "name": "word-card",
     "imports": [
       "_dom-DJ63_8mK.js",
       "_util-4G5MM356.js",
-      "_path-data-CXDwrhtz.js",
+      "_path-data-KgH1NLXO.js",
       "_prefs-BroXil5B.js",
       "_voiceover-BaVdV-xU.js",
       "_phrase-controls-Df0Ae8-1.js",
@@ -518,11 +518,11 @@
       "assets/words-50-U1MJzhAh.webp"
     ]
   },
-  "_words-list-Chm4xCo9.js": {
-    "file": "assets/words-list-Chm4xCo9.js",
+  "_words-list-B_eGR71J.js": {
+    "file": "assets/words-list-B_eGR71J.js",
     "name": "words-list",
     "imports": [
-      "_extra-BACZenFv.js"
+      "_extra-C28cZISM.js"
     ]
   },
   "_world-bkgmAzTJ.js": {
@@ -31875,7 +31875,7 @@
     "src": "content/stickers/words-50.webp"
   },
   "index.html": {
-    "file": "assets/game-BD2VTxuK.js",
+    "file": "assets/game-CfEk7kvh.js",
     "name": "game",
     "src": "index.html",
     "isEntry": true,
@@ -31886,10 +31886,10 @@
       "_birge-store-ILs6fu12.js",
       "_preload-helper-BLdHbfdN.js",
       "_clock-CFW8LiNG.js",
-      "_extra-BACZenFv.js",
-      "_path-data-CXDwrhtz.js",
+      "_extra-C28cZISM.js",
+      "_path-data-KgH1NLXO.js",
       "_voice-messages-DTRy78fi.js",
-      "_lifecycle-XnrZQV-b.js",
+      "_lifecycle-Cp5LnK4j.js",
       "_prefs-BroXil5B.js",
       "_ambience--krbk9w0.js",
       "_profile-tYFT-_WU.js",
@@ -31898,10 +31898,10 @@
       "_world-bkgmAzTJ.js",
       "_review-cards-C8q5-Pj3.js",
       "_city-route-CQmlFKVG.js",
-      "_budget-CdoIaci3.js",
+      "_budget-D0NERPxh.js",
       "_util-4G5MM356.js",
       "_transition-audio-context-GY3wAuGo.js",
-      "_profile-_2ydoNJ0.js"
+      "_profile-DKU6ORG6.js"
     ],
     "dynamicImports": [
       "virtual:kz-content/pack/aeroport",
@@ -32127,13 +32127,13 @@
     "src": "scene3d/kuhnya/wooden_cutting_board.glb"
   },
   "src/game/look.ts": {
-    "file": "assets/look-h3BbtvFy.js",
+    "file": "assets/look-COhznNz3.js",
     "name": "look",
     "src": "src/game/look.ts",
     "isDynamicEntry": true,
     "imports": [
       "_look-Ek6gFhA4.js",
-      "_budget-CdoIaci3.js"
+      "_budget-D0NERPxh.js"
     ]
   },
   "src/game/vocab.ts": {
@@ -32288,7 +32288,7 @@
     ]
   },
   "src/ui/screens/extra/birge/play.ts": {
-    "file": "assets/play-CVCmllVA.js",
+    "file": "assets/play-Be8se5_n.js",
     "name": "play",
     "src": "src/ui/screens/extra/birge/play.ts",
     "isDynamicEntry": true,
@@ -32300,11 +32300,11 @@
       "_voiceover-BaVdV-xU.js",
       "_phrase-controls-Df0Ae8-1.js",
       "_dom-DJ63_8mK.js",
-      "_extra-BACZenFv.js",
+      "_extra-C28cZISM.js",
       "_voice-messages-DTRy78fi.js",
       "_utterance-Cla3LqQO.js",
       "_prefs-BroXil5B.js",
-      "_word-card-r5HLoeQ6.js",
+      "_word-card-BMyw2B5c.js",
       "_profile-tYFT-_WU.js",
       "_preload-helper-BLdHbfdN.js"
     ],
@@ -32315,7 +32315,7 @@
     ]
   },
   "src/ui/screens/extra/birge/view.ts": {
-    "file": "assets/view-wkbLKdCr.js",
+    "file": "assets/view-B5GRHg09.js",
     "name": "view",
     "src": "src/ui/screens/extra/birge/view.ts",
     "isDynamicEntry": true,
@@ -32343,12 +32343,12 @@
     ]
   },
   "src/ui/screens/extra/diary/view.ts": {
-    "file": "assets/view-k2YfTxB5.js",
+    "file": "assets/view-4qj2es55.js",
     "name": "view",
     "src": "src/ui/screens/extra/diary/view.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_view-1Ripupai.js"
+      "_view-CahP_n4w.js"
     ]
   },
   "src/ui/screens/extra/install/view.ts": {
@@ -32380,7 +32380,7 @@
     ]
   },
   "src/ui/screens/extra/parents/view.ts": {
-    "file": "assets/view-F9Nuiuu2.js",
+    "file": "assets/view-HdmmXZJU.js",
     "name": "view",
     "src": "src/ui/screens/extra/parents/view.ts",
     "isDynamicEntry": true,
@@ -32389,16 +32389,16 @@
       "_prefs-BroXil5B.js",
       "_dom-DJ63_8mK.js",
       "_profile-tYFT-_WU.js",
-      "_words-list-Chm4xCo9.js",
+      "_words-list-B_eGR71J.js",
       "_clock-CFW8LiNG.js",
-      "_extra-BACZenFv.js"
+      "_extra-C28cZISM.js"
     ],
     "css": [
       "assets/view-BZNl-H-c.css"
     ]
   },
   "src/ui/screens/extra/path/view.ts": {
-    "file": "assets/view-6s0H_I_A.js",
+    "file": "assets/view-DVg0nqWi.js",
     "name": "view",
     "src": "src/ui/screens/extra/path/view.ts",
     "isDynamicEntry": true,
@@ -32410,27 +32410,27 @@
       "_look-Ek6gFhA4.js",
       "_stickers-BU1oBWWr.js",
       "_dom-DJ63_8mK.js",
-      "_path-data-CXDwrhtz.js"
+      "_path-data-KgH1NLXO.js"
     ],
     "css": [
       "assets/view-DxUhU2gk.css"
     ]
   },
   "src/ui/screens/extra/profile/view.ts": {
-    "file": "assets/view-NiZxlMqd.js",
+    "file": "assets/view-U7Eg3yoD.js",
     "name": "view",
     "src": "src/ui/screens/extra/profile/view.ts",
     "isDynamicEntry": true,
     "imports": [
       "_frame-stars-fKz1-DZP.js",
       "_look-CTxHkIT6.js",
-      "_profile-_2ydoNJ0.js",
+      "_profile-DKU6ORG6.js",
       "_profile-tYFT-_WU.js",
       "_dom-DJ63_8mK.js"
     ]
   },
   "src/ui/screens/extra/review/view.ts": {
-    "file": "assets/view-Bc235ZC4.js",
+    "file": "assets/view-CprRZxzc.js",
     "name": "view",
     "src": "src/ui/screens/extra/review/view.ts",
     "isDynamicEntry": true,
@@ -32441,7 +32441,7 @@
       "_model-store-DkCAfyOm.js",
       "_engine-DAjTDNF5.js",
       "_dom-DJ63_8mK.js",
-      "_extra-BACZenFv.js",
+      "_extra-C28cZISM.js",
       "_review-cards-C8q5-Pj3.js",
       "_utterance-Cla3LqQO.js",
       "_voice-messages-DTRy78fi.js",
@@ -32459,7 +32459,7 @@
     ]
   },
   "src/ui/screens/extra/room/view.ts": {
-    "file": "assets/view-DmWHax0Z.js",
+    "file": "assets/view-CO9uaViH.js",
     "name": "view",
     "src": "src/ui/screens/extra/room/view.ts",
     "isDynamicEntry": true,
@@ -32468,8 +32468,8 @@
       "_room-CsjPP4pA.js",
       "_look-Ek6gFhA4.js",
       "_look-CTxHkIT6.js",
-      "_budget-CdoIaci3.js",
-      "_extra-BACZenFv.js",
+      "_budget-D0NERPxh.js",
+      "_extra-C28cZISM.js",
       "_dom-DJ63_8mK.js",
       "_profile-tYFT-_WU.js"
     ],
@@ -32492,7 +32492,7 @@
     ]
   },
   "src/ui/screens/extra/words/view.ts": {
-    "file": "assets/view-CrB5_uK7.js",
+    "file": "assets/view-BMF8du7l.js",
     "name": "view",
     "src": "src/ui/screens/extra/words/view.ts",
     "isDynamicEntry": true,
@@ -32501,9 +32501,9 @@
       "_clock-CFW8LiNG.js",
       "_prefs-BroXil5B.js",
       "_dom-DJ63_8mK.js",
-      "_extra-BACZenFv.js",
+      "_extra-C28cZISM.js",
       "_utterance-Cla3LqQO.js",
-      "_words-list-Chm4xCo9.js"
+      "_words-list-B_eGR71J.js"
     ],
     "css": [
       "assets/view-BWpuLg5h.css"
@@ -32513,7 +32513,7 @@
     ]
   },
   "src/ui/screens/mode.ts": {
-    "file": "assets/mode-CWvcZh9g.js",
+    "file": "assets/mode-Cp0-YFLU.js",
     "name": "mode",
     "src": "src/ui/screens/mode.ts",
     "isDynamicEntry": true,
@@ -32538,7 +32538,7 @@
     ]
   },
   "src/ui/screens/world.ts": {
-    "file": "assets/world-BCVRjnAZ.js",
+    "file": "assets/world-yosoXK8d.js",
     "name": "world",
     "src": "src/ui/screens/world.ts",
     "isDynamicEntry": true,
@@ -32552,16 +32552,16 @@
       "_prefs-BroXil5B.js",
       "_model-store-DkCAfyOm.js",
       "_engine-DAjTDNF5.js",
-      "_lifecycle-XnrZQV-b.js",
+      "_lifecycle-Cp5LnK4j.js",
       "_dom-DJ63_8mK.js",
-      "_path-data-CXDwrhtz.js",
-      "_word-card-r5HLoeQ6.js",
+      "_path-data-KgH1NLXO.js",
+      "_word-card-BMyw2B5c.js",
       "_voice-messages-DTRy78fi.js",
       "_utterance-Cla3LqQO.js",
       "_vocab-nIW1EHF8.js",
-      "_words-list-Chm4xCo9.js",
-      "_view-1Ripupai.js",
-      "_extra-BACZenFv.js",
+      "_words-list-B_eGR71J.js",
+      "_view-CahP_n4w.js",
+      "_extra-C28cZISM.js",
       "_review-cards-C8q5-Pj3.js",
       "_preload-helper-BLdHbfdN.js"
     ],
@@ -33860,7 +33860,7 @@
     ]
   },
   "virtual:kz-content/pack/aeroport": {
-    "file": "assets/aeroport-CWmi4iQK.js",
+    "file": "assets/aeroport-Ce8BfbU1.js",
     "name": "aeroport",
     "src": "virtual:kz-content/pack/aeroport",
     "isDynamicEntry": true,
@@ -33885,11 +33885,11 @@
       "assets/17-posadochnyy-talon-lnzHb1A_.webp",
       "assets/18-spasibo-za-registraciyu-B-inuJ2U.webp",
       "assets/19-k-dosmotru-DAG4IUK_.webp",
-      "assets/aeroport-texts-c1569f07c245.json"
+      "assets/aeroport-texts-28bbd2ef4da7.json"
     ]
   },
   "virtual:kz-content/pack/asxana": {
-    "file": "assets/asxana-BOSEWPv8.js",
+    "file": "assets/asxana-CFxBGEmZ.js",
     "name": "asxana",
     "src": "virtual:kz-content/pack/asxana",
     "isDynamicEntry": true,
@@ -33912,7 +33912,7 @@
       "assets/16-net-soka-Cqs645l1.webp",
       "assets/17-prines-BiZeU-y0.webp",
       "assets/18-vse-pravilno-CGDFtoy0.webp",
-      "assets/asxana-texts-cb8427b5e0f0.json"
+      "assets/asxana-texts-422de4c58991.json"
     ]
   },
   "virtual:kz-content/pack/aurukhana": {
@@ -33942,7 +33942,7 @@
     ]
   },
   "virtual:kz-content/pack/avtobus": {
-    "file": "assets/avtobus-DVPsq6aX.js",
+    "file": "assets/avtobus-CH7DF6X_.js",
     "name": "avtobus",
     "src": "virtual:kz-content/pack/avtobus",
     "isDynamicEntry": true,
@@ -33971,7 +33971,7 @@
       "assets/22-obyavlenie-ostanovki-CBwYb31s.webp",
       "assets/23-ostanovka-tsirk-DxiY1juN.webp",
       "assets/24-ostanovka-arena-DnFInv-B.webp",
-      "assets/avtobus-texts-25d6baf5b6c7.json"
+      "assets/avtobus-texts-8314726d778b.json"
     ]
   },
   "virtual:kz-content/pack/balabaqsha": {
@@ -34089,7 +34089,7 @@
     ]
   },
   "virtual:kz-content/pack/bayterek": {
-    "file": "assets/bayterek-38_q8aGg.js",
+    "file": "assets/bayterek-CVmSKhfe.js",
     "name": "bayterek",
     "src": "virtual:kz-content/pack/bayterek",
     "isDynamicEntry": true,
@@ -34111,11 +34111,11 @@
       "assets/15-foto-u-okna-CIQ0Uvum.webp",
       "assets/16-lift-vniz-DEWt7sDX.webp",
       "assets/17-u-podnozhiya-Drin-MFT.webp",
-      "assets/bayterek-texts-0482e26b8d64.json"
+      "assets/bayterek-texts-755ce2c3a0fc.json"
     ]
   },
   "virtual:kz-content/pack/bazar": {
-    "file": "assets/bazar-BmDkWnPG.js",
+    "file": "assets/bazar-CMtfEKu2.js",
     "name": "bazar",
     "src": "virtual:kz-content/pack/bazar",
     "isDynamicEntry": true,
@@ -34139,11 +34139,11 @@
       "assets/17-paket-yablok-BtLzhYyR.webp",
       "assets/18-babushka-s-yablokami-BujqDwdx.webp",
       "assets/19-ryady-bazara-MQ00hUq6.webp",
-      "assets/bazar-texts-3dc2f5184914.json"
+      "assets/bazar-texts-3ec34d313dff.json"
     ]
   },
   "virtual:kz-content/pack/botanika": {
-    "file": "assets/botanika-bAGrbPXi.js",
+    "file": "assets/botanika-InQmuuzT.js",
     "name": "botanika",
     "src": "virtual:kz-content/pack/botanika",
     "isDynamicEntry": true,
@@ -34170,7 +34170,7 @@
       "assets/20-eshche-raz-B-LlQKpw.webp",
       "assets/21-kafe-sada-BbtXKUKb.webp",
       "assets/22-net-deneg-morozhenoe-F7yLmgi9.webp",
-      "assets/botanika-texts-099b1c04110c.json"
+      "assets/botanika-texts-28308be601da.json"
     ]
   },
   "virtual:kz-content/pack/darihana": {
@@ -34266,7 +34266,7 @@
     ]
   },
   "virtual:kz-content/pack/expo": {
-    "file": "assets/expo-GMdNUHXu.js",
+    "file": "assets/expo-6sgc51io.js",
     "name": "expo",
     "src": "virtual:kz-content/pack/expo",
     "isDynamicEntry": true,
@@ -34289,11 +34289,11 @@
       "assets/16-vystavka-q-XM3UVy.webp",
       "assets/17-tretiy-etazh-1G61a9qP.webp",
       "assets/18-audiogid-CzpH7mQ8.webp",
-      "assets/expo-texts-6b7456cae3d0.json"
+      "assets/expo-texts-9ef51baccb7f.json"
     ]
   },
   "virtual:kz-content/pack/futbol-match": {
-    "file": "assets/futbol-match-WMmctr8m.js",
+    "file": "assets/futbol-match-BFgjAQdw.js",
     "name": "futbol-match",
     "src": "virtual:kz-content/pack/futbol-match",
     "isDynamicEntry": true,
@@ -34330,7 +34330,7 @@
       "assets/30-papa-u-kioska-71i63kWY.webp",
       "assets/31-novyy-sharf-B_9lLKlw.webp",
       "assets/32-vtoroy-taym-Cl8tT4wE.webp",
-      "assets/futbol-match-texts-8894d018a483.json"
+      "assets/futbol-match-texts-eddc17cf0451.json"
     ]
   },
   "virtual:kz-content/pack/gul-dukeni": {
@@ -34360,7 +34360,7 @@
     ]
   },
   "virtual:kz-content/pack/hokkei": {
-    "file": "assets/hokkei-Dw2mG0TJ.js",
+    "file": "assets/hokkei-CIOR-cbs.js",
     "name": "hokkei",
     "src": "virtual:kz-content/pack/hokkei",
     "isDynamicEntry": true,
@@ -34383,11 +34383,11 @@
       "assets/16-snova-na-tribunu-CDuUWYoe.webp",
       "assets/17-pobeda-D4a4tzyN.webp",
       "assets/18-vyhod-iz-areny-DU5CRPic.webp",
-      "assets/hokkei-texts-707ed8ceb618.json"
+      "assets/hokkei-texts-b90fe62b7b5a.json"
     ]
   },
   "virtual:kz-content/pack/hqko": {
-    "file": "assets/hqko-Ce7wbNAa.js",
+    "file": "assets/hqko-PBUm62kF.js",
     "name": "hqko",
     "src": "virtual:kz-content/pack/hqko",
     "isDynamicEntry": true,
@@ -34408,7 +34408,7 @@
       "assets/14-zabyl-dokument-TW_QxYW6.webp",
       "assets/15-otec-prishel-CeAR5AtF.webp",
       "assets/16-snova-u-okna-CFLViKRF.webp",
-      "assets/hqko-texts-21a771bcd552.json"
+      "assets/hqko-texts-8f34288a0ce5.json"
     ]
   },
   "virtual:kz-content/pack/kafe": {
@@ -34469,7 +34469,7 @@
     ]
   },
   "virtual:kz-content/pack/kino": {
-    "file": "assets/kino-CWSjDVxW.js",
+    "file": "assets/kino-BZtNuPYQ.js",
     "name": "kino",
     "src": "virtual:kz-content/pack/kino",
     "isDynamicEntry": true,
@@ -34492,7 +34492,7 @@
       "assets/16-popkorn-Bysxl2ey.webp",
       "assets/17-smotrim-film-CPbuUDtZ.webp",
       "assets/18-posle-filma-CtQo5mOo.webp",
-      "assets/kino-texts-36fb9a564cb1.json"
+      "assets/kino-texts-e0e6ebfb645a.json"
     ]
   },
   "virtual:kz-content/pack/kitaphana": {
@@ -34761,7 +34761,7 @@
     ]
   },
   "virtual:kz-content/pack/muz-aidyn": {
-    "file": "assets/muz-aidyn-CelF_bUo.js",
+    "file": "assets/muz-aidyn-CheS-5Gm.js",
     "name": "muz-aidyn",
     "src": "virtual:kz-content/pack/muz-aidyn",
     "isDynamicEntry": true,
@@ -34786,11 +34786,11 @@
       "assets/18-desyat-minut-DnqBA4Wq.webp",
       "assets/19-konets-DYaI1cOw.webp",
       "assets/20-vozvrat-Bhs3_c0C.webp",
-      "assets/muz-aidyn-texts-ad2038da3bb0.json"
+      "assets/muz-aidyn-texts-23fa31bed2ec.json"
     ]
   },
   "virtual:kz-content/pack/muzei": {
-    "file": "assets/muzei-Cmcp0Jnc.js",
+    "file": "assets/muzei-D1h6JV1w.js",
     "name": "muzei",
     "src": "virtual:kz-content/pack/muzei",
     "isDynamicEntry": true,
@@ -34814,11 +34814,11 @@
       "assets/17-tretiy-etazh-BQ1GlUku.webp",
       "assets/18-uchitelnica-BEIRurXc.webp",
       "assets/19-ryukzak-DovM7Zh8.webp",
-      "assets/muzei-texts-451b260cbca1.json"
+      "assets/muzei-texts-e2e7eb9bf1b0.json"
     ]
   },
   "virtual:kz-content/pack/okeanarium": {
-    "file": "assets/okeanarium-CU-f4lWA.js",
+    "file": "assets/okeanarium-bLa5d27A.js",
     "name": "okeanarium",
     "src": "virtual:kz-content/pack/okeanarium",
     "isDynamicEntry": true,
@@ -34843,7 +34843,7 @@
       "assets/18-foto-4-DTNz57dC.webp",
       "assets/19-shapka-BC8IpZKp.webp",
       "assets/20-shapka-vhod-CvA6OdJC.webp",
-      "assets/okeanarium-texts-2dd6c6590137.json"
+      "assets/okeanarium-texts-4994b92e088c.json"
     ]
   },
   "virtual:kz-content/pack/pochta": {
@@ -34876,7 +34876,7 @@
     ]
   },
   "virtual:kz-content/pack/saiabaq": {
-    "file": "assets/saiabaq-DQKlfuaA.js",
+    "file": "assets/saiabaq-0Ah9xjnW.js",
     "name": "saiabaq",
     "src": "virtual:kz-content/pack/saiabaq",
     "isDynamicEntry": true,
@@ -34909,11 +34909,11 @@
       "assets/26-vernut-syuda-DvLZeoDL.webp",
       "assets/27-poehali-DGVAZ1F-.webp",
       "assets/28-na-samokate-jIYM7W34.webp",
-      "assets/saiabaq-texts-ee5fbc5292cc.json"
+      "assets/saiabaq-texts-83154f514436.json"
     ]
   },
   "virtual:kz-content/pack/sana": {
-    "file": "assets/sana-e6omD4oe.js",
+    "file": "assets/sana-DRKV_--V.js",
     "name": "sana",
     "src": "virtual:kz-content/pack/sana",
     "isDynamicEntry": true,
@@ -34937,11 +34937,11 @@
       "assets/17-kuda-povernut-CyOHmp6-.webp",
       "assets/18-ekran-i-robot-CxEgBVI4.webp",
       "assets/19-sosed-za-stolom-CwEZOI6x.webp",
-      "assets/sana-texts-b12978a83099.json"
+      "assets/sana-texts-6d6bc69217c5.json"
     ]
   },
   "virtual:kz-content/pack/sauda-ortalygy": {
-    "file": "assets/sauda-ortalygy-BpOLs9mD.js",
+    "file": "assets/sauda-ortalygy-CuPz84mL.js",
     "name": "sauda-ortalygy",
     "src": "virtual:kz-content/pack/sauda-ortalygy",
     "isDynamicEntry": true,
@@ -34977,7 +34977,7 @@
       "assets/29-kassa-odezhdy-CCjwSPBY.webp",
       "assets/30-net-deneg-kurtka-kVZBf3Q1.webp",
       "assets/31-paket-s-kurtkoy--5Bu7Zm0.webp",
-      "assets/sauda-ortalygy-texts-f80cc6ca3e26.json"
+      "assets/sauda-ortalygy-texts-9b04aa653f95.json"
     ]
   },
   "virtual:kz-content/pack/shashtaraz": {
@@ -35008,7 +35008,7 @@
     ]
   },
   "virtual:kz-content/pack/sirk": {
-    "file": "assets/sirk-BJNXZYEm.js",
+    "file": "assets/sirk-DLj2f2Oy.js",
     "name": "sirk",
     "src": "virtual:kz-content/pack/sirk",
     "isDynamicEntry": true,
@@ -35031,7 +35031,7 @@
       "assets/16-finale-DnIr0PB9.webp",
       "assets/17-short-Bm6xYH-1.webp",
       "assets/18-farewell-DQrF1RRW.webp",
-      "assets/sirk-texts-be50e1bb4443.json"
+      "assets/sirk-texts-712c2e336aad.json"
     ]
   },
   "virtual:kz-content/pack/sport-klub": {
@@ -35093,7 +35093,7 @@
     ]
   },
   "virtual:kz-content/pack/taksi": {
-    "file": "assets/taksi-Bv-9pML5.js",
+    "file": "assets/taksi-Bk6p2WDY.js",
     "name": "taksi",
     "src": "virtual:kz-content/pack/taksi",
     "isDynamicEntry": true,
@@ -35127,11 +35127,11 @@
       "assets/27-priehali-teatr-Bnc1eL8v.webp",
       "assets/28-orientir-okeanarium-oQ7415aU.webp",
       "assets/29-priehali-okeanarium-OQh_Dhtp.webp",
-      "assets/taksi-texts-96d53095d8ad.json"
+      "assets/taksi-texts-e505845b4a18.json"
     ]
   },
   "virtual:kz-content/pack/teatr": {
-    "file": "assets/teatr-CZV9LO2k.js",
+    "file": "assets/teatr-Cy3tQwJs.js",
     "name": "teatr",
     "src": "virtual:kz-content/pack/teatr",
     "isDynamicEntry": true,
@@ -35152,7 +35152,7 @@
       "assets/14-opozdali-CM3eyo93.webp",
       "assets/15-u-dverey-xVVBAR9c.webp",
       "assets/16-balkon-ScNrbUBV.webp",
-      "assets/teatr-texts-6c4069bbf4b8.json"
+      "assets/teatr-texts-ff22506ed214.json"
     ]
   },
   "virtual:kz-content/pack/telefon-zhondeu": {
@@ -35184,7 +35184,7 @@
     ]
   },
   "virtual:kz-content/pack/velo-park": {
-    "file": "assets/velo-park-JfIB7eWy.js",
+    "file": "assets/velo-park-D1UOTPz0.js",
     "name": "velo-park",
     "src": "virtual:kz-content/pack/velo-park",
     "isDynamicEntry": true,
@@ -35209,7 +35209,7 @@
       "assets/18-snova-v-puti-pDX8yfoc.webp",
       "assets/19-lyudi-na-dorozhke-BgnrCE5y.webp",
       "assets/20-zvonok-na-rule-CIqGfzck.webp",
-      "assets/velo-park-texts-3ab2bf471347.json"
+      "assets/velo-park-texts-85872aefce26.json"
     ]
   },
   "virtual:kz-content/pack/vet": {
@@ -35240,7 +35240,7 @@
     ]
   },
   "virtual:kz-content/pack/vokzal": {
-    "file": "assets/vokzal-DaoCsfSW.js",
+    "file": "assets/vokzal-DCjMSkiP.js",
     "name": "vokzal",
     "src": "virtual:kz-content/pack/vokzal",
     "isDynamicEntry": true,
@@ -35265,7 +35265,7 @@
       "assets/18-obyavlenie-OdgNtwTQ.webp",
       "assets/19-bystro-na-platformu-CG4Tu3dR.webp",
       "assets/20-tretya-platforma-BOmH1K20.webp",
-      "assets/vokzal-texts-ba0a9fc6185e.json"
+      "assets/vokzal-texts-eec101bcdfb8.json"
     ]
   },
   "virtual:kz-content/pack/zoo-dukeni": {

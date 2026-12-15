@@ -1,0 +1,1 @@
+export{$ as createPerson}from"./main-v5s_nR4B.js";
