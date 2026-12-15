@@ -1,0 +1,6 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(register|event)/?$ $1.php [END]
+<FilesMatch "^(common|config)\.php$">
+  Require all denied
+</FilesMatch>

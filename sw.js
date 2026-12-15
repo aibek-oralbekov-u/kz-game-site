@@ -1,5 +1,5 @@
 const PREFIX = 'kz-game-shell-';
-const CACHE = `${PREFIX}ddbb112db7cb`;
+const CACHE = `${PREFIX}f943b426ea1c`;
 const RUNTIME_CACHE = 'kz-game-runtime';
 const META_CACHE = 'kz-game-meta';
 const CURRENT_MANIFEST = '/current-asset-manifest.json';
@@ -188,6 +188,8 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || !sameOrigin(request.url)) return;
   const url = new URL(request.url);
+  // Accounting and owner pages must always go directly to the server, even offline.
+  if (/^\/(?:api|admin)(?:\/|$)/.test(url.pathname)) return;
   const navigation = request.mode === 'navigate';
   // City pages and assets are independent of the 2D shell and its caches.
   if (url.pathname === '/city3d' || url.pathname === '/city3d.html' || url.pathname.startsWith('/city3d/')) return;

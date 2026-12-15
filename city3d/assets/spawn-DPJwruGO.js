@@ -1,0 +1,1 @@
+export{_ as homeSpawn}from"./main-D59WXMfE.js";
