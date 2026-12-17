@@ -1,0 +1,1 @@
+var e={status:`draft`,source:`docs/KZ-119-texts.tsv`},t={title:`Ойын дауыспен ойналады`,iphone:`iPhone Safari: сайт баптауларынан микрофонға рұқсат беріп, қайталап көр.`,android:`Android Chrome: сайт рұқсаттарынан микрофонды қосып, қайталап көр.`,retry:`Қайталау`,say:`Айтып көр`},n={review:e,text:t};export{t as n,n as t};
