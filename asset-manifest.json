@@ -159,8 +159,8 @@
       "_protocol-OMAyVYds.js"
     ]
   },
-  "_extra-QmDfj8nU.js": {
-    "file": "assets/extra-QmDfj8nU.js",
+  "_extra-BZ6sTYcw.js": {
+    "file": "assets/extra-BZ6sTYcw.js",
     "name": "extra",
     "imports": [
       "_rolldown-runtime-DK3Fl9T5.js",
@@ -201,12 +201,12 @@
     "file": "assets/install-prompt-B4wi-vUg.js",
     "name": "install-prompt"
   },
-  "_lifecycle-BV1Y9tpz.js": {
-    "file": "assets/lifecycle-BV1Y9tpz.js",
+  "_lifecycle-qM5HTUGZ.js": {
+    "file": "assets/lifecycle-qM5HTUGZ.js",
     "name": "lifecycle",
     "imports": [
       "_dom-DJ63_8mK.js",
-      "_extra-QmDfj8nU.js",
+      "_extra-BZ6sTYcw.js",
       "_progression-B3YEtwU3.js",
       "_normalize-BPrxdVmg.js",
       "_match-C6S7lbw8.js"
@@ -315,8 +315,8 @@
     "file": "assets/preload-helper-BLdHbfdN.js",
     "name": "preload-helper"
   },
-  "_profile-CRa7_Ep8.js": {
-    "file": "assets/profile-CRa7_Ep8.js",
+  "_profile-CbYZ4q93.js": {
+    "file": "assets/profile-CbYZ4q93.js",
     "name": "profile",
     "imports": [
       "_profile-tYFT-_WU.js"
@@ -419,12 +419,8 @@
       "_dom-DJ63_8mK.js"
     ]
   },
-  "_view-Co2vNmns.css": {
-    "file": "assets/view-Co2vNmns.css",
-    "src": "_view-Co2vNmns.css"
-  },
-  "_view-CoTnitT1.js": {
-    "file": "assets/view-CoTnitT1.js",
+  "_view-Cl8LyoAL.js": {
+    "file": "assets/view-Cl8LyoAL.js",
     "name": "view",
     "imports": [
       "_voiceover-BaVdV-xU.js",
@@ -433,8 +429,8 @@
       "_prefs-BroXil5B.js",
       "_diary-Dvw2eVXG.js",
       "_dom-DJ63_8mK.js",
-      "_extra-QmDfj8nU.js",
-      "_words-list-B2Fu8_SK.js"
+      "_extra-BZ6sTYcw.js",
+      "_words-list-CaFv0X2d.js"
     ],
     "css": [
       "assets/view-Co2vNmns.css"
@@ -442,6 +438,10 @@
     "assets": [
       "assets/night-icons-Cjcs04Xd.svg"
     ]
+  },
+  "_view-Co2vNmns.css": {
+    "file": "assets/view-Co2vNmns.css",
+    "src": "_view-Co2vNmns.css"
   },
   "_vocab-nIW1EHF8.js": {
     "file": "assets/vocab-nIW1EHF8.js",
@@ -518,11 +518,11 @@
       "assets/words-50-U1MJzhAh.webp"
     ]
   },
-  "_words-list-B2Fu8_SK.js": {
-    "file": "assets/words-list-B2Fu8_SK.js",
+  "_words-list-CaFv0X2d.js": {
+    "file": "assets/words-list-CaFv0X2d.js",
     "name": "words-list",
     "imports": [
-      "_extra-QmDfj8nU.js"
+      "_extra-BZ6sTYcw.js"
     ]
   },
   "_world-bkgmAzTJ.js": {
@@ -31875,7 +31875,7 @@
     "src": "content/stickers/words-50.webp"
   },
   "index.html": {
-    "file": "assets/game-K7Jke-vB.js",
+    "file": "assets/game-B0WOxPCQ.js",
     "name": "game",
     "src": "index.html",
     "isEntry": true,
@@ -31886,10 +31886,10 @@
       "_birge-store-ILs6fu12.js",
       "_preload-helper-BLdHbfdN.js",
       "_clock-CFW8LiNG.js",
-      "_extra-QmDfj8nU.js",
+      "_extra-BZ6sTYcw.js",
       "_path-data-KgH1NLXO.js",
       "_voice-messages-DTRy78fi.js",
-      "_lifecycle-BV1Y9tpz.js",
+      "_lifecycle-qM5HTUGZ.js",
       "_prefs-BroXil5B.js",
       "_ambience--krbk9w0.js",
       "_profile-tYFT-_WU.js",
@@ -31901,7 +31901,7 @@
       "_budget-D0NERPxh.js",
       "_util-4G5MM356.js",
       "_transition-audio-context-GY3wAuGo.js",
-      "_profile-CRa7_Ep8.js"
+      "_profile-CbYZ4q93.js"
     ],
     "dynamicImports": [
       "virtual:kz-content/pack/aeroport",
@@ -32288,7 +32288,7 @@
     ]
   },
   "src/ui/screens/extra/birge/play.ts": {
-    "file": "assets/play-DkTRyZC4.js",
+    "file": "assets/play-DFDgFdjK.js",
     "name": "play",
     "src": "src/ui/screens/extra/birge/play.ts",
     "isDynamicEntry": true,
@@ -32300,7 +32300,7 @@
       "_voiceover-BaVdV-xU.js",
       "_phrase-controls-Df0Ae8-1.js",
       "_dom-DJ63_8mK.js",
-      "_extra-QmDfj8nU.js",
+      "_extra-BZ6sTYcw.js",
       "_voice-messages-DTRy78fi.js",
       "_utterance-Cla3LqQO.js",
       "_prefs-BroXil5B.js",
@@ -32315,7 +32315,7 @@
     ]
   },
   "src/ui/screens/extra/birge/view.ts": {
-    "file": "assets/view-DXL6mM5_.js",
+    "file": "assets/view-BZeMlU84.js",
     "name": "view",
     "src": "src/ui/screens/extra/birge/view.ts",
     "isDynamicEntry": true,
@@ -32343,12 +32343,12 @@
     ]
   },
   "src/ui/screens/extra/diary/view.ts": {
-    "file": "assets/view-CnElpUV2.js",
+    "file": "assets/view-CdsRSUqm.js",
     "name": "view",
     "src": "src/ui/screens/extra/diary/view.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_view-CoTnitT1.js"
+      "_view-Cl8LyoAL.js"
     ]
   },
   "src/ui/screens/extra/install/view.ts": {
@@ -32380,7 +32380,7 @@
     ]
   },
   "src/ui/screens/extra/parents/view.ts": {
-    "file": "assets/view-Cge1hCDE.js",
+    "file": "assets/view--HOj6gAh.js",
     "name": "view",
     "src": "src/ui/screens/extra/parents/view.ts",
     "isDynamicEntry": true,
@@ -32389,9 +32389,9 @@
       "_prefs-BroXil5B.js",
       "_dom-DJ63_8mK.js",
       "_profile-tYFT-_WU.js",
-      "_words-list-B2Fu8_SK.js",
+      "_words-list-CaFv0X2d.js",
       "_clock-CFW8LiNG.js",
-      "_extra-QmDfj8nU.js"
+      "_extra-BZ6sTYcw.js"
     ],
     "css": [
       "assets/view-BZNl-H-c.css"
@@ -32417,20 +32417,20 @@
     ]
   },
   "src/ui/screens/extra/profile/view.ts": {
-    "file": "assets/view-D78YFSXZ.js",
+    "file": "assets/view-BEiDb6yg.js",
     "name": "view",
     "src": "src/ui/screens/extra/profile/view.ts",
     "isDynamicEntry": true,
     "imports": [
       "_frame-stars-fKz1-DZP.js",
       "_look-CTxHkIT6.js",
-      "_profile-CRa7_Ep8.js",
+      "_profile-CbYZ4q93.js",
       "_profile-tYFT-_WU.js",
       "_dom-DJ63_8mK.js"
     ]
   },
   "src/ui/screens/extra/review/view.ts": {
-    "file": "assets/view-DK_pXzvW.js",
+    "file": "assets/view-CmQ0U4PT.js",
     "name": "view",
     "src": "src/ui/screens/extra/review/view.ts",
     "isDynamicEntry": true,
@@ -32441,7 +32441,7 @@
       "_model-store-DkCAfyOm.js",
       "_engine-DAjTDNF5.js",
       "_dom-DJ63_8mK.js",
-      "_extra-QmDfj8nU.js",
+      "_extra-BZ6sTYcw.js",
       "_review-cards-C8q5-Pj3.js",
       "_utterance-Cla3LqQO.js",
       "_voice-messages-DTRy78fi.js",
@@ -32459,7 +32459,7 @@
     ]
   },
   "src/ui/screens/extra/room/view.ts": {
-    "file": "assets/view-sxs_gdl1.js",
+    "file": "assets/view-Ch6x0s2-.js",
     "name": "view",
     "src": "src/ui/screens/extra/room/view.ts",
     "isDynamicEntry": true,
@@ -32469,7 +32469,7 @@
       "_look-Ek6gFhA4.js",
       "_look-CTxHkIT6.js",
       "_budget-D0NERPxh.js",
-      "_extra-QmDfj8nU.js",
+      "_extra-BZ6sTYcw.js",
       "_dom-DJ63_8mK.js",
       "_profile-tYFT-_WU.js"
     ],
@@ -32492,7 +32492,7 @@
     ]
   },
   "src/ui/screens/extra/words/view.ts": {
-    "file": "assets/view-CAZBjw6d.js",
+    "file": "assets/view-ivUzyQre.js",
     "name": "view",
     "src": "src/ui/screens/extra/words/view.ts",
     "isDynamicEntry": true,
@@ -32501,9 +32501,9 @@
       "_clock-CFW8LiNG.js",
       "_prefs-BroXil5B.js",
       "_dom-DJ63_8mK.js",
-      "_extra-QmDfj8nU.js",
+      "_extra-BZ6sTYcw.js",
       "_utterance-Cla3LqQO.js",
-      "_words-list-B2Fu8_SK.js"
+      "_words-list-CaFv0X2d.js"
     ],
     "css": [
       "assets/view-BWpuLg5h.css"
@@ -32513,7 +32513,7 @@
     ]
   },
   "src/ui/screens/mode.ts": {
-    "file": "assets/mode-Bg8pAFJm.js",
+    "file": "assets/mode-DM_FA8nw.js",
     "name": "mode",
     "src": "src/ui/screens/mode.ts",
     "isDynamicEntry": true,
@@ -32538,7 +32538,7 @@
     ]
   },
   "src/ui/screens/world.ts": {
-    "file": "assets/world-Bizrhja1.js",
+    "file": "assets/world-D4H9RpNC.js",
     "name": "world",
     "src": "src/ui/screens/world.ts",
     "isDynamicEntry": true,
@@ -32552,16 +32552,16 @@
       "_prefs-BroXil5B.js",
       "_model-store-DkCAfyOm.js",
       "_engine-DAjTDNF5.js",
-      "_lifecycle-BV1Y9tpz.js",
+      "_lifecycle-qM5HTUGZ.js",
       "_dom-DJ63_8mK.js",
       "_path-data-KgH1NLXO.js",
       "_word-card-BMyw2B5c.js",
       "_voice-messages-DTRy78fi.js",
       "_utterance-Cla3LqQO.js",
       "_vocab-nIW1EHF8.js",
-      "_words-list-B2Fu8_SK.js",
-      "_view-CoTnitT1.js",
-      "_extra-QmDfj8nU.js",
+      "_words-list-CaFv0X2d.js",
+      "_view-Cl8LyoAL.js",
+      "_extra-BZ6sTYcw.js",
       "_review-cards-C8q5-Pj3.js",
       "_preload-helper-BLdHbfdN.js"
     ],

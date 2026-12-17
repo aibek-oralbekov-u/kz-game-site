@@ -1,0 +1,1 @@
+import{d as e}from"./collision-Cmnz4mfy.js";var t=(e,t)=>Math.hypot(e.x-t.x,e.z-t.z);function n(e,n,r){let i=Math.max(0,Math.min(1,((e.x-n.x)*(r.x-n.x)+(e.z-n.z)*(r.z-n.z))/(t(n,r)**2||1)));return{x:n.x+i*(r.x-n.x),z:n.z+i*(r.z-n.z)}}function r(t,n,r,i=0){return e(t,n,r,i)}export{t as n,r,n as t};
