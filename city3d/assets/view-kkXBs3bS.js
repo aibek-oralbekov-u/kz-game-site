@@ -1,0 +1,1 @@
+export{n as render}from"./view-CK7H1AAL.js";

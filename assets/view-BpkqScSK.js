@@ -1,0 +1,1 @@
+export{t as render}from"./view-BX_hTQ5z.js";

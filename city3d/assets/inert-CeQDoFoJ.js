@@ -1,0 +1,1 @@
+var e=new WeakMap;function t(t,n=t.inert){let r=e.get(t)??{count:0,previous:n};e.set(t,r),r.count++,t.inert=!0;let i=!1;return(n=!1)=>{i||(i=!0,r.count--,t.inert=r.count>0||r.previous||n,r.count||e.delete(t))}}export{t};
