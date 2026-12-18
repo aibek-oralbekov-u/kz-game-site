@@ -1,0 +1,1 @@
+var e=new AbortController,t=0;function n(){return e.signal}function r(){t++,e.abort();let n=!1;return()=>{n||(n=!0,--t===0&&(e=new AbortController))}}export{r as n,n as t};

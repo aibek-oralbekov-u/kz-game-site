@@ -8,7 +8,8 @@ header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
-header("Content-Security-Policy: default-src 'none'; style-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
+$adminCsp = "default-src 'none'; style-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
+header('Content-Security-Policy: ' . $adminCsp);
 ini_set('session.use_strict_mode', '1');
 ini_set('session.use_only_cookies', '1');
 session_name('kz_admin');
@@ -53,6 +54,11 @@ $ownerCookie = $_COOKIE['kz_admin_device'] ?? '';
 if (is_string($ownerCookie) && preg_match('/^([a-f0-9]{32})\.([a-f0-9]{64})$/D', $ownerCookie, $parts) === 1
     && hash_equals(hash_hmac('sha256', 'admin-device:' . $parts[1], secret_salt()), $parts[2])) $ownerDevice = $parts[1];
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
+    if (array_key_exists('report_audio', $_GET)) {
+        if (!isset($_SESSION['authenticated_at'])) { http_response_code(403); exit('Запрос отклонён.'); }
+        require_once __DIR__ . '/voice-reports.php';
+        admin_report_audio($_GET['report_audio'], ($_GET['download'] ?? '') === '1');
+    }
     $lock = storage_lock('admin');
     try { if (!is_file($passwordFile) && !is_file($setupFile)) private_code($setupFile); }
     finally { flock($lock, LOCK_UN); fclose($lock); }
@@ -69,6 +75,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         http_response_code(403); exit('Запрос отклонён.');
     }
     $action = $_POST['action'] ?? '';
+    if ($action === 'report_save' || $action === 'report_delete') {
+        if (!isset($_SESSION['authenticated_at'])) { http_response_code(403); exit('Запрос отклонён.'); }
+        require_once __DIR__ . '/voice-reports.php';
+        if ($action === 'report_delete') admin_report_delete($_POST);
+        admin_report_save($_POST);
+    }
     if ($action === 'logout') {
         $_SESSION = []; session_regenerate_id(true); header('Location: /admin/'); exit;
     }
@@ -181,6 +193,11 @@ if ($setupBlocked) {
     http_response_code(503);
     $error = 'Установка запрещена: файл admin-setup-code.txt пуст или повреждён. Владелец должен восстановить код установки в kz-data (32 шестнадцатеричных символа).';
 }
+$showReports = isset($_SESSION['authenticated_at']) && ($_GET['view'] ?? '') === 'reports';
+if ($showReports) {
+    header('Content-Security-Policy: ' . $adminCsp . "; media-src 'self'");
+    require_once __DIR__ . '/voice-reports.php';
+}
 $autocomplete = 'current-password';
 if ($setup) {
     $autocomplete = 'new-password';
@@ -208,6 +225,8 @@ if ($setup) {
 <button type="submit"><?= $setup ? 'Установить пароль' : 'Войти' ?></button></form><?php endif; ?>
 <?php else: ?>
 <form method="post" action="/admin/"><?= csrf() ?><button name="action" value="logout">Выйти</button></form>
+<?php if ($showReports): admin_report_list($_GET['page'] ?? null); ?></body></html><?php exit; endif; ?>
+<p><a href="/admin/?view=reports">Голосовые отчёты</a></p>
 <?php if (isset($_SESSION['setup_cleanup']) || is_file($setupFile)): ?><p class="error" role="alert">Пароль установлен; удалите admin-setup-code.txt вручную в kz-data.</p><?php unset($_SESSION['setup_cleanup']); endif; ?>
 <?php $dbPercent = (int)ceil(filesize(KZ_DB_PATH) / (KZ_MAX_DB_MB * 1024 * 1024) * 100); ?>
 <p<?= $dbPercent >= 100 ? ' class="error" role="alert"' : '' ?>>База заполнена на <?= h($dbPercent) ?>%. Отказов из-за места: <?= h(space_rejections()) ?>.</p>
