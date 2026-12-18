@@ -1,0 +1,1 @@
+var e=`/city3d/assets/frame-gold-DbqX4VIf.webp`,t=`/city3d/assets/frame-ornament-DjOXp7aA.webp`,n=`/city3d/assets/frame-stars-_YQibjUa.webp`;export{t as n,e as r,n as t};

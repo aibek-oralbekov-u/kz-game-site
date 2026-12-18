@@ -1,0 +1,1 @@
+export{t as homeSpawn}from"./spawn-BKhqiHfT.js";

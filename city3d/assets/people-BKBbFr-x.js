@@ -1,0 +1,1 @@
+export{t as createPerson}from"./people-DR_xrJZN.js";

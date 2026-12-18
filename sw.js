@@ -1,5 +1,5 @@
 const PREFIX = 'kz-game-shell-';
-const CACHE = `${PREFIX}4c45e7ff514b`;
+const CACHE = `${PREFIX}d9cd89b46bf1`;
 const RUNTIME_CACHE = 'kz-game-runtime';
 const META_CACHE = 'kz-game-meta';
 const CURRENT_MANIFEST = '/current-asset-manifest.json';
@@ -191,8 +191,10 @@ self.addEventListener('fetch', event => {
   // Accounting and owner pages must always go directly to the server, even offline.
   if (/^\/(?:api|admin)(?:\/|$)/.test(url.pathname)) return;
   const navigation = request.mode === 'navigate';
-  // City pages and assets are independent of the 2D shell and its caches.
-  if (url.pathname === '/city3d' || url.pathname === '/city3d.html' || url.pathname.startsWith('/city3d/')) return;
+  const cityEntrance = navigation && url.pathname === '/city3d/city3d.html';
+  // Only the installed city's document can use the offline entrance. Its assets
+  // and the root's programmatic availability probe always go to the network.
+  if (!cityEntrance && (url.pathname === '/city3d' || url.pathname === '/city3d.html' || url.pathname.startsWith('/city3d/'))) return;
   if (navigation && (url.pathname === '/voice-test' || url.pathname.startsWith('/voice-test/') || url.pathname === '/voice-test.html')) return;
   if (!navigation && !PRECACHE.includes(url.pathname) && !url.pathname.startsWith('/assets/') && !ambience(url.pathname)) return;
   if (!navigation && (request.credentials === 'include' || request.headers.has('Authorization'))) return;
@@ -210,6 +212,7 @@ self.addEventListener('fetch', event => {
           fetch(new Request(request, { cache: 'no-store' })),
           new Promise(resolve => { timer = setTimeout(() => resolve(null), 3000); }),
         ]);
+        if (cityEntrance && response) return response.status === 503 && cached ? cached : response;
         return response && accepted(response) ? response : cached || Response.error();
       } catch { return cached || Response.error(); }
       finally { clearTimeout(timer); }

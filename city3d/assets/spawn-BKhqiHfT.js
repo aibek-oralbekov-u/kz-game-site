@@ -1,0 +1,1 @@
+function e(e){let t=e.places.find(e=>e.id===`kvartira`),n=Math.atan2(t.access.x-t.door.x,t.access.z-t.door.z);return{position:{...t.door},heading:n,yaw:n+Math.PI}}export{e as t};

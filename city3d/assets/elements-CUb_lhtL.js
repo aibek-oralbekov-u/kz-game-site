@@ -1,0 +1,1 @@
+function e(e,t,n){let i=document.createElement(e);return t!==void 0&&(i.textContent=r(t)),n&&(i.className=n),i}function t(t,n){let r=e(`button`,t);return r.type=`button`,r.addEventListener(`click`,n),r}function n(t,n,i){let a=e(`img`,void 0,i);return a.decoding=`async`,a.src=t,a.alt=r(n),a}function r(e){return e.replace(/^\[ЧЕРНОВИК\]\s+/u,``)}export{n as i,r as n,e as r,t};

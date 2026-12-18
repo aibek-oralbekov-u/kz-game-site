@@ -1,0 +1,1 @@
+import{t as e}from"./ui-text-C-PkLZRu.js";var t={webgl:`Бұл браузерде WebGL қосылмаған немесе қолдау көрсетілмейді.`};function n(n){return n instanceof Error&&/webgl/i.test(n.message)?t.webgl:e.cityError}function r(e,t){e.textContent=n(t),e.setAttribute(`role`,`alert`)}export{r as n,n as t};

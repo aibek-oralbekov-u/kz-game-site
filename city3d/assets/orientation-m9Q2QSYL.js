@@ -1,0 +1,1 @@
+var e={rotate:`Телефонды көлденең бұр.`};export{e as t};

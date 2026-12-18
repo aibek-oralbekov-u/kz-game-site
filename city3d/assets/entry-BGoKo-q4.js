@@ -1,0 +1,1 @@
+var e={status:`draft`,source:`docs/KZ-73-e-texts.tsv`},t={play:`Ойнау`,character:`Кейіпкерді таңдау`,modes:`Режимді таңдау`,back:`Артқа`},n={review:e,text:t};export{t as n,n as t};

@@ -1,0 +1,1 @@
+var e,t;function n(e){let n=window.AudioContext??window.webkitAudioContext;if(n){if(!t){let r=new n,i=r.createGain(),a=r.createGain(),o=r.createGain();i.gain.value=.37,a.gain.value=0,o.gain.value=+!!e,a.connect(i),o.connect(i),i.connect(r.destination),t={context:r,master:i,music:a,ui:o}}return t.context.state===`suspended`&&t.context.resume().catch(()=>{}),t}}export{n,e as t};

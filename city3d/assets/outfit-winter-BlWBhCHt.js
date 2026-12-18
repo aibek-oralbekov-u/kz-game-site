@@ -1,0 +1,1 @@
+var e=`/city3d/assets/outfit-astronaut-DTWG3MRP.webp`,t=`/city3d/assets/outfit-festive-D45Xl-uG.webp`,n=`/city3d/assets/outfit-football-CnSJ6fmr.webp`,r=`/city3d/assets/outfit-school-C-kg7dEy.webp`,i=`/city3d/assets/outfit-sport-COS2ZZIO.webp`,a=`/city3d/assets/outfit-winter-D6R_RUm2.webp`;export{t as a,n as i,i as n,e as o,r,a as t};

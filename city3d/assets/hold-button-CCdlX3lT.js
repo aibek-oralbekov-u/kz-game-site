@@ -1,0 +1,1 @@
+export{t as voiceHoldButton}from"./hold-button-BMXew2Bq.js";
