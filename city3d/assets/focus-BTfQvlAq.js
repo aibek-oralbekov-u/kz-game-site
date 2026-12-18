@@ -1,0 +1,1 @@
+import{r as e}from"./voice-state-C-7tGQaF.js";var t=new AbortController,n=0;function r(){return t.signal}function i(){let r=e();n++,t.abort();let i=!1;return()=>{i||(i=!0,r(),--n===0&&(t=new AbortController))}}export{i as n,r as t};
