@@ -1,0 +1,1 @@
+export{t as createInteriorPresentation}from"./view-Bp9_dfXP.js";
