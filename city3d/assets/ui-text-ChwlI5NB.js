@@ -1,0 +1,1 @@
+export{t as uiText}from"./ui-text-8tNOB3nY.js";

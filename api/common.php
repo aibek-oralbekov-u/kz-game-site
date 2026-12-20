@@ -24,7 +24,7 @@ set_exception_handler(function (Throwable $error): void {
 });
 
 // Independent of the client flag. Refuse before storage, input, IDs or quotas.
-if (defined('KZ_API') && !KZ_REGISTRATION_ENABLED) {
+if (defined('KZ_API') && !defined('KZ_ACCOUNT_API') && !KZ_REGISTRATION_ENABLED) {
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
     header('X-Content-Type-Options: nosniff');

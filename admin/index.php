@@ -4,6 +4,7 @@ header('Referrer-Policy: no-referrer');
 // Keep error responses short even if a query fails while rendering the page.
 ob_start();
 require_once __DIR__ . '/../api/common.php';
+require_once __DIR__ . '/../api/account-store.php';
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
@@ -75,6 +76,16 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         http_response_code(403); exit('Запрос отклонён.');
     }
     $action = $_POST['action'] ?? '';
+    if (in_array($action, ['access_rotate', 'access_close_free', 'access_open_free'], true)) {
+        if (!isset($_SESSION['authenticated_at']) || !accounts_enabled()) { http_response_code(403); exit('Запрос отклонён.'); }
+        account_schema();
+        $revision = filter_var($_POST['revision'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ($revision === false || ($action === 'access_rotate' && ($_POST['confirm_access'] ?? '') !== 'yes')) {
+            http_response_code(422); exit('Подтвердите смену версии доступа.');
+        }
+        if (!account_change_policy($action, $revision)) { http_response_code(409); exit('Версия доступа изменилась. Обновите страницу.'); }
+        header('Location: /admin/#access-policy', true, 303); exit;
+    }
     if ($action === 'report_save' || $action === 'report_delete') {
         if (!isset($_SESSION['authenticated_at'])) { http_response_code(403); exit('Запрос отклонён.'); }
         require_once __DIR__ . '/voice-reports.php';
@@ -227,6 +238,21 @@ if ($setup) {
 <form method="post" action="/admin/"><?= csrf() ?><button name="action" value="logout">Выйти</button></form>
 <?php if ($showReports): admin_report_list($_GET['page'] ?? null); ?></body></html><?php exit; endif; ?>
 <p><a href="/admin/?view=reports">Голосовые отчёты</a></p>
+<?php if (accounts_enabled()): account_schema(); $access = account_policy(); $free = (int)$access['free_enabled'] === 1; ?>
+<section id="access-policy">
+<h2>Доступ к игре</h2>
+<p>Версия доступа <?= h($access['revision']) ?>. Бесплатный доступ <?= $free ? 'открыт' : 'закрыт' ?>.</p>
+<form method="post" action="/admin/"><?= csrf() ?>
+<input type="hidden" name="revision" value="<?= h($access['revision']) ?>">
+<button name="action" value="<?= $free ? 'access_close_free' : 'access_open_free' ?>"><?= $free ? 'Закрыть бесплатный доступ' : 'Открыть бесплатный доступ' ?></button>
+</form>
+<form method="post" action="/admin/"><?= csrf() ?>
+<input type="hidden" name="revision" value="<?= h($access['revision']) ?>">
+<label><input type="checkbox" name="confirm_access" value="yes" required> Подтверждаю смену версии доступа</label>
+<button name="action" value="access_rotate">Отключить предыдущие сборки</button>
+</form>
+</section>
+<?php endif; ?>
 <?php if (isset($_SESSION['setup_cleanup']) || is_file($setupFile)): ?><p class="error" role="alert">Пароль установлен; удалите admin-setup-code.txt вручную в kz-data.</p><?php unset($_SESSION['setup_cleanup']); endif; ?>
 <?php $dbPercent = (int)ceil(filesize(KZ_DB_PATH) / (KZ_MAX_DB_MB * 1024 * 1024) * 100); ?>
 <p<?= $dbPercent >= 100 ? ' class="error" role="alert"' : '' ?>>База заполнена на <?= h($dbPercent) ?>%. Отказов из-за места: <?= h(space_rejections()) ?>.</p>

@@ -5,3 +5,10 @@
     Header unset Expires
   </FilesMatch>
 </IfModule>
+
+# Retired standalone bookmarks use the same entry as the installed app.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(?:classic|2d)(?:\.html|/(?:index\.html)?)?$ / [R=302,L,NC]
+  RewriteRule ^assets/classic-[\w-]+\.js$ - [G,L,NC]
+</IfModule>

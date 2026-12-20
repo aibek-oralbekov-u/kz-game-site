@@ -1,1 +1,0 @@
-var e=0,t={stop:()=>{},busy:()=>!1,version:()=>0};function n(e){t=e}var r=()=>e===0;function i(){e++,t.stop();let n=!1;return()=>{n||(n=!0,e--)}}export{i as n,r,n as t};

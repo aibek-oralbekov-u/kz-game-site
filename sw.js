@@ -1,5 +1,5 @@
 const PREFIX = 'kz-game-shell-';
-const CACHE = `${PREFIX}2a68051f6b72`;
+const CACHE = `${PREFIX}c037af684662`;
 const RUNTIME_CACHE = 'kz-game-runtime';
 const META_CACHE = 'kz-game-meta';
 const CURRENT_MANIFEST = '/current-asset-manifest.json';
@@ -17,6 +17,8 @@ const PRECACHE = ['/', '/index.html', '/manifest.webmanifest', PRECACHE_MANIFEST
 const localRequest = path => new Request(path, { cache: 'reload', credentials: 'omit', mode: 'same-origin', redirect: 'error' });
 const accepted = response => response.status === 200 && (response.type === 'basic' || response.type === 'default');
 const buildFiles = manifest => new Set(Object.values(manifest).map(entry => entry.file).filter(Boolean));
+const legacyEntrance = pathname => /^\/(?:classic|2d)(?:\.html|\/(?:index\.html)?)?$/i.test(pathname);
+const rootEntrance = pathname => pathname === '/' || pathname === '/index.html';
 // Same build: every file of the reduced manifest is listed in the other one (reduced or full).
 const sameBuild = (reduced, other) => { const files = buildFiles(other); return [...buildFiles(reduced)].every(file => files.has(file)); };
 const assetPaths = manifests => {
@@ -30,6 +32,18 @@ const assetPaths = manifests => {
     }
   }
   return paths;
+};
+const previousShell = manifest => {
+  if (!manifest['src/classic.ts']) return manifest;
+  const shell = {};
+  const collect = key => {
+    if (Object.hasOwn(shell, key) || !Object.hasOwn(manifest, key)) return;
+    const entry = manifest[key];
+    shell[key] = entry;
+    for (const imported of [...entry.imports || [], ...entry.dynamicImports || []]) collect(imported);
+  };
+  for (const key of ['index.html', 'voice-test.html', 'voice-engine.html']) collect(key);
+  return shell;
 };
 
 self.addEventListener('install', event => {
@@ -100,7 +114,9 @@ self.addEventListener('activate', event => {
         await meta.put(PREVIOUS_MANIFEST, stored.clone());
       }
       if (!active || rotate) await meta.put(CURRENT_MANIFEST, response.clone());
-      const previousManifest = previous ? await previous.clone().json() : {};
+      const prior = previous ? await previous.clone().json() : {};
+      const previousManifest = previousShell(prior);
+      const retiresClassic = !!prior['src/classic.ts'] && !current['src/classic.ts'];
       const runtime = await caches.open(RUNTIME_CACHE);
       const visitedPacks = [];
       for (const [key, entry] of Object.entries(previousManifest)) {
@@ -119,7 +135,7 @@ self.addEventListener('activate', event => {
         }
         await caches.delete(key);
       }
-      return { current, meta, previousManifest, runtime, visitedPacks, refreshEntrance: !!rotate };
+      return { current, meta, previousManifest, runtime, visitedPacks, refreshEntrance: !!rotate, retiresClassic };
     } finally { await self.clients.claim(); }
   })();
   event.waitUntil(activation);
@@ -128,11 +144,11 @@ self.addEventListener('activate', event => {
     if (!state) return;
     const { current, meta, previousManifest, runtime, visitedPacks } = state;
     // QA-243: an old cached entry may run JS that predates automatic updates.
-    // Replace only the unrouted entrance, once per manifest rotation, after claim.
+    // Retiring Classic also refreshes its routed tabs. The city and voice tabs stay open.
     if (state.refreshEntrance) {
       for (const client of await self.clients.matchAll({ type: 'window' })) {
         const url = new URL(client.url);
-        if ((url.pathname === '/' || url.pathname === '/index.html') && !url.hash) {
+        if ((rootEntrance(url.pathname) && (!url.hash || state.retiresClassic)) || (state.retiresClassic && legacyEntrance(url.pathname))) {
           try { await client.navigate(client.url); } catch { /* A closed tab needs no refresh. */ }
         }
       }
@@ -191,6 +207,10 @@ self.addEventListener('fetch', event => {
   // Accounting and owner pages must always go directly to the server, even offline.
   if (/^\/(?:api|admin)(?:\/|$)/.test(url.pathname)) return;
   const navigation = request.mode === 'navigate';
+  if (navigation && legacyEntrance(url.pathname)) {
+    event.respondWith(Response.redirect(new URL(`/${url.search}`, url).href));
+    return;
+  }
   const cityEntrance = navigation && url.pathname === '/city3d/city3d.html';
   // Only the installed city's document can use the offline entrance. Its assets
   // and the root's programmatic availability probe always go to the network.

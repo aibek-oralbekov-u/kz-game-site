@@ -1,1 +1,0 @@
-export{c as wordPoint}from"./vocab-nIW1EHF8.js";
