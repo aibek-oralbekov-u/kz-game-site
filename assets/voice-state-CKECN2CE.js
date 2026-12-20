@@ -1,0 +1,1 @@
+var e=0,t=new Set,n={stop:()=>{},busy:()=>!1,version:()=>0};function r(e){n=e}var i=()=>e===0;function a(){for(let e of t)try{e()}catch{}}function o(){++e===1&&a(),n.stop();let t=!1;return()=>{t||(t=!0,--e===0&&a())}}export{o as n,i as r,r as t};
