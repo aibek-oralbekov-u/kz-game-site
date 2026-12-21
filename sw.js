@@ -1,5 +1,5 @@
 const PREFIX = 'kz-game-shell-';
-const CACHE = `${PREFIX}4e59921a22f0`;
+const CACHE = `${PREFIX}b1ed0d9abfcc`;
 const RUNTIME_CACHE = 'kz-game-runtime';
 const META_CACHE = 'kz-game-meta';
 const CURRENT_MANIFEST = '/current-asset-manifest.json';
@@ -208,7 +208,9 @@ self.addEventListener('fetch', event => {
   if (/^\/(?:api|admin)(?:\/|$)/.test(url.pathname)) return;
   const navigation = request.mode === 'navigate';
   if (navigation && legacyEntrance(url.pathname)) {
-    event.respondWith(Response.redirect(new URL(`/${url.search}`, url).href));
+    const entry = new URL(`/${url.search}`, url);
+    entry.searchParams.set('entry', 'game');
+    event.respondWith(Response.redirect(entry.href));
     return;
   }
   const cityEntrance = navigation && url.pathname === '/city3d/city3d.html';

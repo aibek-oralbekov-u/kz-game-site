@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Менің қалам — казахский язык в 3D-игре для детей</title>
+    <meta
+      name="description"
+      content="Исследуй 3D-город, выполняй поручения и говори с жителями на казахском. Попробуй диалог с озвучкой и посмотри, как пройти квест «За соком» в игре «Менің қалам»."
+    />
+    <meta name="theme-color" content="#075ee1" />
+    <link rel="manifest" href="/city3d/assets/city3d-vD91Z-3q.webmanifest" />
+    <link rel="icon" href="/city3d/assets/kz-DyPbikQ6.svg" />
+    <script type="module" crossorigin src="/city3d/assets/index-Ue2Y-0Cq.js"></script>
+    <link rel="modulepreload" crossorigin href="/city3d/assets/install-prompt-BzCUFb9d.js">
+    <link rel="modulepreload" crossorigin href="/city3d/assets/elements-CUb_lhtL.js">
+    <link rel="modulepreload" crossorigin href="/city3d/assets/register-game-worker-mt4EyCcN.js">
+    <link rel="stylesheet" crossorigin href="/city3d/assets/index-C7iw3Wv2.css">
+  </head>
+  <body>
+    <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3" />
+      </symbol>
+      <symbol id="gamepad" viewBox="0 0 28 24">
+        <path d="M8 5h12c3 0 4.5 3 5.6 10.4 1 6-2.5 6.4-6.4 1.4H8.8c-3.9 5-7.4 4.6-6.4-1.4C3.5 8 5 5 8 5Z" />
+        <path d="M7 11h5M9.5 8.5v5M18 12.5h.1M21 9.5h.1" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M6 4q0-2.5 2.5-1.2l13 7.8q1.9 1.4 0 2.8l-13 7.8Q6 22.5 6 20Z" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></symbol>
+      <symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6m3-9q6 6 0 12" /></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6" /></symbol>
+    </svg>
+    <main>
+      <section class="hero" id="game">
+        <img class="art" src="/city3d/assets/hero-CmK-9bP4.avif" fetchpriority="high" alt="" />
+        <header class="wrap">
+          <a href="#game" class="brand" lang="kk" aria-label="Менің қалам"><span>Менің</span><span>қалам</span></a>
+          <nav id="links" aria-label="Разделы">
+            <a href="#game">Об игре</a><a href="#method">Методика</a><a href="#features">Возможности</a
+            ><a href="#transport">Транспорт</a><a href="#faq">Вопросы</a>
+          </nav>
+          <button class="btn watch" id="watch" aria-haspopup="dialog" aria-controls="movie">
+            <svg><use href="#play" /></svg>Как играть <small>0:40</small>
+          </button>
+          <button class="hamburger" aria-label="Меню" aria-controls="links" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18" /></svg>
+          </button>
+        </header>
+        <div class="wrap headline">
+          <h1>
+            Начни говорить<br />на казахском<br /><span
+              >через игру<svg viewBox="0 0 360 30" aria-hidden="true">
+                <path fill="#ffdc32" d="M2 26C58 5 256-10 354 9Q363 13 349 14C208 6 68 26 6 29Z" /></svg
+            ></span>
+          </h1>
+          <p>Исследуй 3D-город, выполняй задания и говори с жителями на казахском!</p>
+          <div class="actions">
+            <a class="btn gold" href="../city3d.html">
+              <svg><use href="#gamepad" /></svg>Играть в браузере
+            </a>
+            <button class="btn white" data-install>
+              <svg><use href="#download" /></svg>Скачать на телефон
+            </button>
+          </div>
+        </div>
+        <i class="glint g1"></i><i class="glint g2"></i><i class="glint g3"></i>
+        <svg class="wave" viewBox="0 0 1440 74" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 14Q170 59 392 43T809 52T1205 38Q1354 19 1440 34V75H0Z" fill="white" />
+        </svg>
+      </section>
+      <ul class="stats wrap">
+        <li>
+          <i class="toy map"></i>
+          <div><strong>43 локации</strong>на карте города</div>
+        </li>
+        <li>
+          <i class="toy chest"></i>
+          <div><strong>59 квестов</strong>с наградами</div>
+        </li>
+        <li>
+          <i class="toy mic"></i>
+          <div><strong>Диалоги</strong>своим голосом</div>
+        </li>
+        <li>
+          <i class="toy pad"></i>
+          <div><strong>Транспорт</strong>на суше и воде</div>
+        </li>
+      </ul>
+
+      <section class="block method" id="method">
+        <div class="wrap split">
+          <div>
+            <p class="label">Методика</p>
+            <h2>
+              Как заговорить<br />
+              <em>в игре?</em>
+            </h2>
+            <p>Тебе звонит папа. Послушай его просьбу. Что ты скажешь продавцу в магазине?</p>
+            <ol class="steps">
+              <li><b>Слушай</b>Герои говорят на казахском. Реплику можно услышать ещё раз.</li>
+              <li>
+                <b>Отвечай вслух</b>В игре зажми микрофон, произнеси фразу и отпусти кнопку. Здесь для пробы нажми
+                на ответ.
+              </li>
+              <li>
+                <b>Разберись в словах</b>В диалогах с разбором нажимай на слова, чтобы узнать перевод и понять, как
+                меняется их смысл.
+              </li>
+            </ol>
+          </div>
+          <div class="call">
+            <div class="caller">
+              <span
+                ><svg><use href="#audio" /></svg
+              ></span>
+              <div><b lang="kk">Әке</b>Звонок от папы</div>
+            </div>
+            <p lang="kk">Дүкеннен бір шырын алшы.<br />Сатушыға не дейсің?</p>
+            <button class="listen">
+              <svg><use href="#play" /></svg><span>Послушать</span>
+            </button>
+            <details>
+              <summary>Показать перевод</summary>
+              Купи, пожалуйста, сок в магазине. Что скажешь продавцу?
+            </details>
+            <div class="answers" lang="kk">
+              <button data-choice="water">Су беріңізші.</button>
+              <button data-choice="juice">Бір шырын беріңізші.</button>
+              <button data-choice="apple">Жасыл алма беріңізші.</button>
+            </div>
+            <div id="feedback" role="status">Выбери одну из трёх реплик</div>
+            <button class="reset" hidden>Попробовать ещё раз</button>
+          </div>
+        </div>
+        <div class="wrap compare">
+          <h2>Чем игра отличается <em>от тренажёра?</em></h2>
+          <table>
+            <thead>
+              <tr>
+                <th>В упражнениях с карточками</th>
+                <th lang="kk">Менің қалам</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Вспомнить перевод слова «сок»</td>
+                <td>Найти магазин и попросить сок у продавца</td>
+              </tr>
+              <tr>
+                <td>Нажать на подходящий ответ</td>
+                <td>Понять вопрос и произнести целую фразу</td>
+              </tr>
+              <tr>
+                <td>Проверить ответ по отметке</td>
+                <td>Услышать реакцию собеседника и узнать, что делать дальше</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="block wrap" id="features">
+        <p class="label">Скриншоты</p>
+        <h2>Что ждёт <em>в городе?</em></h2>
+        <p class="intro">
+          «Менің қалам» по-казахски значит «Мой город». Это 3D-игра для детей, где каждое поручение даёт повод для
+          разговора. Сегодня ты покупаешь сок, а завтра помогаешь бабушке найти лекарство.
+        </p>
+        <div class="gallery">
+          <button class="screen" aria-label="Увеличить скриншот">
+            <img id="shot" src="/city3d/assets/street-CSXZHUAY.webp" alt="Встреча с лягушкой у дома" loading="lazy" /><svg>
+              <use href="#expand" />
+            </svg>
+          </button>
+          <div class="caption">
+            <div aria-live="polite" aria-atomic="true">
+              <b id="count"></b>
+              <h3 id="slide-title"></h3>
+              <p id="description"></p>
+            </div>
+            <div class="controls">
+              <button class="round prev" aria-label="Назад">
+                <svg><use href="#arrow" /></svg>
+              </button>
+              <button class="round next" aria-label="Дальше">
+                <svg><use href="#arrow" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="thumbs" role="group" aria-label="Выбрать возможность"></div>
+      </section>
+
+      <section class="block transport" id="transport">
+        <div class="wrap split">
+          <div>
+            <p class="label">Транспорт</p>
+            <h2>За руль!</h2>
+            <img class="truck" src="/city3d/assets/banana-car-CEOqJSQG.webp" alt="Кот и медвежонок в жёлтом бананомобиле" loading="lazy" width="930" height="698" />
+          </div>
+          <div class="transport-grid">
+            <article>
+              <h3>Найди бананомобиль</h3>
+              <p>
+                Ищи у дороги ярко-жёлтую машину в форме банана. Подойди поближе и нажми
+                «Отыру», чтобы сесть за руль. Чтобы выйти, нажми «Түсу».
+              </p>
+              <button data-slide="banana">
+                Показать машину <svg><use href="#arrow" /></svg>
+              </button>
+            </article>
+            <article>
+              <h3>Прокатись по району</h3>
+              <p>
+                У дома припаркован велосипед. Подойди к нему, нажми на значок велосипеда и отправляйся
+                на прогулку. А в парке можно пересесть в лодку.
+              </p>
+              <button data-slide="cycle">
+                Показать велосипед <svg><use href="#arrow" /></svg>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block wrap faq" id="faq">
+        <h2>Частые <em>вопросы</em></h2>
+        <details>
+          <summary>Кому подойдёт игра?</summary>
+          <p>
+            Детям, которые уже читают и хотят говорить на казахском в повседневных ситуациях. В городе много
+            надписей на казахском. Для начала предложите ребёнку послушать звонок от папы и выбрать ответ.
+          </p>
+        </details>
+        <details>
+          <summary>Как начать первое задание?</summary>
+          <p>
+            Выбери ник, нажми «Ойнау» и разреши доступ к микрофону. Войди в дом через «Кіру», найди папу («Әке») и
+            получи поручение. Дальше следуй подсказке «Тапсырма» и сверяйся с картой.
+          </p>
+        </details>
+        <details id="parents">
+          <summary>Как родителям посмотреть прогресс ребёнка?</summary>
+          <p>
+            Откройте «Ещё» → «Для родителей» и решите короткий пример. В отчёте видны время игры,
+            новые слова, трудные фразы и выполненные задания.
+          </p>
+          <button data-slide="report">Посмотреть отчёт <svg><use href="#arrow" /></svg></button>
+        </details>
+        <details>
+          <summary>Как управлять героем?</summary>
+          <p>
+            На телефоне поверни экран горизонтально. Левый стик отвечает за движение, правый за камеру. На
+            компьютере ходи клавишами WASD или стрелками, поворачивай камеру клавишами Q и E.
+          </p>
+        </details>
+        <details>
+          <summary>Нужны ли интернет и микрофон?</summary>
+          <p>
+            Да. Для первого запуска и загрузки новых районов понадобится интернет. Для ответов нужен микрофон. При
+            первом использовании скачивается голосовой модуль размером около 60 МБ. Удобнее сделать это по Wi-Fi.
+          </p>
+        </details>
+        <details>
+          <summary>Что происходит с голосом и данными ребёнка?</summary>
+          <p>
+            Распознавание речи происходит на устройстве. Игра не сохраняет и не отправляет аудио ответов. Прогресс
+            хранится в браузере. В версии с регистрацией ник и время игры сохраняются на сервере kz.neobridge.kz.
+            Выберите вымышленный ник без личных данных.
+          </p>
+        </details>
+        <details>
+          <summary>Как скачать игру на телефон?</summary>
+          <p>
+            Игра устанавливается из браузера. На Android откройте меню Chrome и выберите установку приложения. На
+            iPhone откройте игру в Safari и выберите «Поделиться» → «На экран „Домой“».
+          </p>
+        </details>
+      </section>
+
+      <section class="finish">
+        <div class="wrap">
+          <h2>Город ждёт тебя!</h2>
+          <div class="actions">
+            <a class="btn gold" href="../city3d.html">
+              <svg><use href="#gamepad" /></svg>Играть в браузере
+            </a>
+            <button class="btn white" data-install>
+              <svg><use href="#download" /></svg>Скачать на телефон
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="#game" lang="kk">Менің қалам ↑</a
+      ><a href="/licenses/ISSAI-KazakhTTS-CC-BY-4.0.txt">Озвучка · Piper / ISSAI KazakhTTS</a
+      ><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+    </footer>
+
+    <dialog id="movie" aria-label="Как играть · Квест «За соком»">
+      <button class="round close" aria-label="Закрыть">
+        <svg><use href="#close" /></svg>
+      </button>
+      <video
+        playsinline
+        controls
+        preload="none"
+        src="/city3d/assets/city-DwMEnUYx.mp4"
+        aria-label="Как играть в «Менің қалам». Прохождение квеста «За соком»"
+      ></video>
+    </dialog>
+    <dialog id="zoom" aria-labelledby="zoom-title">
+      <button class="round close" aria-label="Закрыть">
+        <svg><use href="#close" /></svg>
+      </button>
+      <img alt="" />
+      <div class="controls">
+        <button class="round prev" aria-label="Назад">
+          <svg><use href="#arrow" /></svg></button
+        ><b id="zoom-title" aria-live="polite"></b
+        ><button class="round next" aria-label="Дальше">
+          <svg><use href="#arrow" /></svg>
+        </button>
+      </div>
+    </dialog>
+    <dialog id="install" aria-labelledby="install-title">
+      <button class="round close" aria-label="Закрыть">
+        <svg><use href="#close" /></svg>
+      </button>
+      <i class="toy pad"></i>
+      <h3 id="install-title">Скачать на телефон</h3>
+      <p id="instructions"></p>
+      <button class="btn gold" id="native" hidden>Установить</button>
+      <a class="btn white" href="../city3d.html">Открыть игру</a>
+    </dialog>
+  </body>
+</html>

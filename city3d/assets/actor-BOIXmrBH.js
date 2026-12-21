@@ -1,0 +1,1 @@
+export{t as createInteriorActor}from"./actor-BN4LApzu.js";

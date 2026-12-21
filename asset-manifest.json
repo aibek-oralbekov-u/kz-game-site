@@ -1,4 +1,8 @@
 {
+  "../../../../../../Projects/kz-game-KZ-129-release/node_modules/vosk-browser/dist/vosk.js": {
+    "file": "assets/vosk-INNAC7fz.js",
+    "src": "../../../../../../Projects/kz-game-KZ-129-release/node_modules/vosk-browser/dist/vosk.js"
+  },
   "_vosk-BG9m9gkq.js": {
     "file": "assets/vosk-BG9m9gkq.js",
     "name": "vosk",
@@ -7,17 +11,13 @@
     ]
   },
   "index.html": {
-    "file": "assets/game-BCzVcooa.js",
+    "file": "assets/game-BUKsBy7w.js",
     "name": "game",
     "src": "index.html",
     "isEntry": true,
     "css": [
       "assets/game-D16M3wFr.css"
     ]
-  },
-  "node_modules/vosk-browser/dist/vosk.js": {
-    "file": "assets/vosk-INNAC7fz.js",
-    "src": "node_modules/vosk-browser/dist/vosk.js"
   },
   "src/styles/art/night-icons.svg": {
     "file": "assets/night-icons-Cjcs04Xd.svg",
