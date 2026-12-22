@@ -1,0 +1,1 @@
+import{E as e}from"./commands-Dxc401JW.js";function t(t,n){let r=e(n,t);return r?{text:`★ ${r.stars}`,icon:`icons/path`,dot:r.newCount>0}:void 0}export{t};
