@@ -1,0 +1,1 @@
+export{t as loadFullCityIndex}from"./city-index-B47QIu4K.js";

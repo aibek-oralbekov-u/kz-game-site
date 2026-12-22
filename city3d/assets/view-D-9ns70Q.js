@@ -1,0 +1,1 @@
+export{n as render}from"./view-B7BG9lpj.js";
