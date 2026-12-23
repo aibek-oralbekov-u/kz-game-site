@@ -1,0 +1,1 @@
+export{n as render}from"./view-BWth2Uy1.js";

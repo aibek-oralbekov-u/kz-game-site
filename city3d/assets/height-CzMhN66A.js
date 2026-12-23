@@ -1,0 +1,1 @@
+function e(){let e=new WeakMap,t=0,n=1;return{next(e){t++,n=1-Math.exp(-e/.05)},at(r,{x:i,z:a},o){let s=e.get(r);return s?(s.frame===t||(s.y=t-s.frame>1||Math.hypot(i-s.x,a-s.z)>1.5||Math.abs(o-s.y)<.002?o:s.y+(o-s.y)*n,s.x=i,s.z=a,s.frame=t),s.y):(e.set(r,{x:i,z:a,y:o,frame:t}),o)},clear(){e=new WeakMap}}}export{e as t};
