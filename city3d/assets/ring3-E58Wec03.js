@@ -1,0 +1,1 @@
+var e=`/city3d/assets/ring3-DbGsj5Hp.json`;export{e as default};

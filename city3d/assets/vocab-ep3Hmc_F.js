@@ -1,0 +1,1 @@
+export{c as wordPoint}from"./vocab-QlQuWjDz.js";

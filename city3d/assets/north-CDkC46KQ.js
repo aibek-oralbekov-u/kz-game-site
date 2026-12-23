@@ -1,0 +1,1 @@
+var e=`/city3d/assets/north-D50yIswv.json`;export{e as default};
