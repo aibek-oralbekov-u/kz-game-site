@@ -1,0 +1,1 @@
+export{n as render}from"./view-DasxbsL5.js";
