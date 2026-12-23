@@ -1,0 +1,1 @@
+var e={morning:`утро`,day:`день`,evening:`вечер`,night:`ночь`};export{e as t};

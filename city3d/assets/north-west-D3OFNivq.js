@@ -1,0 +1,1 @@
+var e=`/city3d/assets/north-west-Bx4dQmA-.json`;export{e as default};

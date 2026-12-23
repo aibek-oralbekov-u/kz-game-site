@@ -1,13 +1,13 @@
 {
-  "_vosk-BG9m9gkq.js": {
-    "file": "assets/vosk-BG9m9gkq.js",
+  "_vosk-Dg9GbIcf.js": {
+    "file": "assets/vosk-Dg9GbIcf.js",
     "name": "vosk",
     "assets": [
       "assets/vosk-INNAC7fz.js"
     ]
   },
   "index.html": {
-    "file": "assets/game-D3Z0MyTc.js",
+    "file": "assets/game-CA6-ggUr.js",
     "name": "game",
     "src": "index.html",
     "isEntry": true,
@@ -124,21 +124,21 @@
     "src": "ui-assets/fonts/unbounded-latin-ext-800-normal.woff2"
   },
   "voice-engine.html": {
-    "file": "assets/engine-DTJ-dZt3.js",
+    "file": "assets/engine-DogTIP0G.js",
     "name": "engine",
     "src": "voice-engine.html",
     "isEntry": true,
     "imports": [
-      "_vosk-BG9m9gkq.js"
+      "_vosk-Dg9GbIcf.js"
     ]
   },
   "voice-test.html": {
-    "file": "assets/voice-CxD1E-mk.js",
+    "file": "assets/voice-C3i7UF36.js",
     "name": "voice",
     "src": "voice-test.html",
     "isEntry": true,
     "imports": [
-      "_vosk-BG9m9gkq.js"
+      "_vosk-Dg9GbIcf.js"
     ],
     "css": [
       "assets/voice-CCL9SvES.css"

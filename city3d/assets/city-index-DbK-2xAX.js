@@ -1,0 +1,1 @@
+import{o as e}from"./district-loader-DY3rpZm5.js";var t=`/city3d/assets/index-Bh40JxRY.json`,n=n=>e(t,n);export{n as t};
