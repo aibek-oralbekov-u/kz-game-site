@@ -1,0 +1,1 @@
+export{t as buildInterior}from"./room-CCKjHqu9.js";
