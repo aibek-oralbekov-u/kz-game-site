@@ -1,0 +1,1 @@
+export{t as createInteriorPresentation}from"./view-CwBKojl6.js";
