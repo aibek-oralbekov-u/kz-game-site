@@ -5,6 +5,7 @@ header('Referrer-Policy: no-referrer');
 ob_start();
 require_once __DIR__ . '/../api/common.php';
 require_once __DIR__ . '/../api/account-store.php';
+if (KZ_NICK_ACCOUNTS_ENABLED) require_once __DIR__ . '/../api/nick-store.php';
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
@@ -85,6 +86,25 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         }
         if (!account_change_policy($action, $revision)) { http_response_code(409); exit('Версия доступа изменилась. Обновите страницу.'); }
         header('Location: /admin/#access-policy', true, 303); exit;
+    }
+    if (in_array($action, ['nick_reset', 'nick_disable', 'nick_enable', 'nick_delete'], true)) {
+        if (!isset($_SESSION['authenticated_at']) || !KZ_NICK_ACCOUNTS_ENABLED) { http_response_code(403); exit('Запрос отклонён.'); }
+        $accountId = $_POST['account_id'] ?? null;
+        // Deletion has a checkbox of its own: the one of another action does not confirm it.
+        if (!uuid($accountId) || ($_POST[$action === 'nick_delete' ? 'confirm_nick_delete' : 'confirm_nick'] ?? '') !== 'yes') { http_response_code(422); exit('Подтвердите действие с учёткой.'); }
+        nick_schema();
+        // A PIN set with a foreign salt would stop working once the right file is back.
+        if (!nick_salt_matches()) { http_response_code(503); exit('Сначала верните прежний файл secret-salt: действия с учётками остановлены.'); }
+        if ($action === 'nick_reset') {
+            $pin = $_POST['new_pin'] ?? null;
+            $animal = $_POST['new_animal'] ?? null;
+            if (!nick_pin_valid($pin) || !nick_animal_valid($animal)) { http_response_code(422); exit('Нужны PIN ровно из 4 цифр и животное из списка.'); }
+            if (nick_pin_simple($pin)) { http_response_code(422); exit('Слишком простой PIN: не подходят четыре одинаковые цифры, цифры подряд и годы 1900–2099.'); }
+            $done = nick_owner_reset($accountId, nick_hash(nick_secret($pin, $animal)));
+        } elseif ($action === 'nick_delete') $done = nick_owner_delete($accountId);
+        else $done = nick_owner_disable($accountId, $action === 'nick_disable');
+        if (!$done) { http_response_code(404); exit('Учётка не найдена.'); }
+        header('Location: /admin/?view=nicks&page=' . max(0, min(1000000, (int)($_POST['page'] ?? 0))), true, 303); exit;
     }
     if ($action === 'report_save' || $action === 'report_delete') {
         if (!isset($_SESSION['authenticated_at'])) { http_response_code(403); exit('Запрос отклонён.'); }
@@ -238,6 +258,42 @@ if ($setup) {
 <form method="post" action="/admin/"><?= csrf() ?><button name="action" value="logout">Выйти</button></form>
 <?php if ($showReports): admin_report_list($_GET['page'] ?? null); ?></body></html><?php exit; endif; ?>
 <p><a href="/admin/?view=reports">Голосовые отчёты</a></p>
+<?php if (KZ_NICK_ACCOUNTS_ENABLED): ?><p><a href="/admin/?view=nicks">Учётки</a></p><?php endif; ?>
+<?php if (KZ_NICK_ACCOUNTS_ENABLED && ($_GET['view'] ?? '') === 'nicks'): nick_schema();
+    $page = max(0, min(1000000, (int)($_GET['page'] ?? 0)));
+    $accounts = nick_owner_list($page); ?>
+<p><a href="/admin/">Все игроки</a></p>
+<h2>Учётки</h2>
+<?php foreach (nick_missing_extensions() as $extension): ?><p class="error" role="alert">На сервере не включено расширение PHP <?= h($extension) ?>: вход по нику не работает. Включите его в настройках PHP домена.</p><?php endforeach; ?>
+<?php if (!nick_salt_matches()): ?><p class="error" role="alert">Файл secret-salt не подходит к этой базе: вход по нику и сохранение прогресса остановлены. Верните в kz-data файл secret-salt из той же резервной копии, что и база, и обновите страницу. Учётки не удаляйте: прогресс детей цел.</p><?php endif; ?>
+<p>Учёток: <?= h(query('SELECT COUNT(*) FROM kz_nick_accounts')->fetchColumn()) ?> из <?= h(KZ_MAX_NICK_ACCOUNTS) ?>.<?php if (nick_storage_full(1)): ?> <strong class="error">Место для прогресса закончилось: новые сохранения не принимаются.</strong><?php endif; ?></p>
+<p>Создано за сутки: <?= h(nick_created_count(KZ_NICK_CREATED_TOTAL, time())) ?> из <?= h(KZ_NEW_NICKS_PER_DAY) ?>.</p>
+<p class="muted">Сброс PIN и отключение завершают вход на всех устройствах учётки. Новые PIN и животное сообщите ребёнку сами: здесь они больше не показываются. Размер прогресса — в базе, после сжатия. Время игры — по имени, совпадающему с ником, на устройствах с действующим входом и на устройстве последнего сохранения.</p>
+<p class="muted">Резервная копия: копируйте весь каталог kz-data вместе с файлом secret-salt. Без этого файла по нику и PIN не сможет войти никто. Копию никому не передавайте.</p>
+<div class="table"><table><thead><tr><th>Ник</th><th>Создана</th><th>Последний вход</th><th>Состояние</th><th>Прогресс</th><th>Входов сейчас</th><th>Время игры</th><th>Действия</th></tr></thead><tbody>
+<?php foreach ($accounts as $row): $off = (int)$row['disabled'] !== 0; ?>
+<tr><td><?= h($row['nick']) ?></td><td><?= h(stamp($row['created_at'])) ?></td><td><?= h(stamp($row['last_login'])) ?></td><td><?= $off ? 'Отключена' : 'Включена' ?></td>
+<td><?= $row['rev'] === null ? '—' : h(number_format((int)$row['bytes'] / 1024, 1, ',', '') . ' КиБ, ' . stamp($row['updated_at'])) ?></td><td><?= h($row['sessions']) ?></td><td><?= h(duration($row['seconds'])) ?></td>
+<td><form method="post" action="/admin/"><?= csrf() ?>
+<input type="hidden" name="account_id" value="<?= h($row['id']) ?>"><input type="hidden" name="page" value="<?= h($page) ?>">
+<label>Новый PIN <input type="text" name="new_pin" required inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="off"></label>
+<label>Животное <select name="new_animal" required><option value="">Выберите</option><?php foreach (KZ_NICK_ANIMALS as $animal => $label): ?><option value="<?= h($animal) ?>"><?= h($label) ?></option><?php endforeach; ?></select></label>
+<label><input type="checkbox" name="confirm_nick" value="yes" required> Подтверждаю сброс PIN и животного</label>
+<button name="action" value="nick_reset">Сбросить PIN</button></form>
+<form method="post" action="/admin/"><?= csrf() ?>
+<input type="hidden" name="account_id" value="<?= h($row['id']) ?>"><input type="hidden" name="page" value="<?= h($page) ?>">
+<label><input type="checkbox" name="confirm_nick" value="yes" required> Подтверждаю <?= $off ? 'включение' : 'отключение' ?></label>
+<button name="action" value="<?= $off ? 'nick_enable' : 'nick_disable' ?>"><?= $off ? 'Включить' : 'Отключить' ?></button></form>
+<form method="post" action="/admin/"><?= csrf() ?>
+<input type="hidden" name="account_id" value="<?= h($row['id']) ?>"><input type="hidden" name="page" value="<?= h($page) ?>">
+<p class="error">Удаление безвозвратно: пропадут ник, PIN и весь прогресс ребёнка на сервере. Вернуть их нельзя. Имя и время игры в списке «Все игроки» удаляются отдельно.</p>
+<label><input type="checkbox" name="confirm_nick_delete" value="yes" required> Понимаю, что прогресс «<?= h($row['nick']) ?>» удаляется безвозвратно</label>
+<button name="action" value="nick_delete">Удалить учётку</button></form></td></tr>
+<?php endforeach; ?>
+</tbody></table></div>
+<?php if ($page > 0): ?><a href="/admin/?view=nicks&amp;page=<?= $page - 1 ?>">Назад</a><?php endif; ?>
+<?php if (count($accounts) === 100): ?><a href="/admin/?view=nicks&amp;page=<?= $page + 1 ?>">Далее</a><?php endif; ?>
+</body></html><?php exit; endif; ?>
 <?php if (accounts_enabled()): account_schema(); $access = account_policy(); $free = (int)$access['free_enabled'] === 1; ?>
 <section id="access-policy">
 <h2>Доступ к игре</h2>

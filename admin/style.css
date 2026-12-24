@@ -1,7 +1,7 @@
 body { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font: 16px/1.5 system-ui, sans-serif; color: #182536; background: #f7f8fa; }
 a { color: #1455a0; } h1 { font-size: 1.6rem; }
 form { margin: 1rem 0; } label { display: block; }
-input, button { padding: .6rem; font: inherit; max-width: 100%; box-sizing: border-box; }
+input, select, button { padding: .6rem; font: inherit; max-width: 100%; box-sizing: border-box; }
 button { cursor: pointer; } .table { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; background: white; }
 th, td { padding: .7rem; border: 1px solid #ccd4de; text-align: left; overflow-wrap: anywhere; }
