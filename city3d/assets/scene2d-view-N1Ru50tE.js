@@ -1,0 +1,1 @@
+export{t as openScene2D}from"./scene2d-view-IH2nMN1G.js";
