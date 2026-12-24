@@ -1,0 +1,1 @@
+export{t as createInteriorPresentation}from"./view-ieL0SlK6.js";
