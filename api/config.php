@@ -21,7 +21,7 @@ const KZ_MAX_DB_MB = 50;
 const KZ_RETENTION_EVENTS_DAYS = null;
 const KZ_RETENTION_INACTIVE_DAYS = null;
 // KZ-128: nick accounts. Sizes and limits: docs/KZ-123-server.md, «Учётки по нику».
-const KZ_NICK_ACCOUNTS_ENABLED = false;
+const KZ_NICK_ACCOUNTS_ENABLED = true;
 // Attempts, taken nicks included; the three daily limits below count created accounts only.
 const KZ_NEW_NICKS_PER_IP_HOUR = 40;
 const KZ_NEW_NICKS_PER_DEVICE_DAY = 5;
