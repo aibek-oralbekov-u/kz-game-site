@@ -1,7 +1,7 @@
 {
-  "/Users/a1/Projects/kz-game-deploy-6632fca2/src/city3d/fonts.css": {
+  "/Users/a1/Projects/kz-game-deploy-a319e778/src/city3d/fonts.css": {
     "file": "assets/fonts-CsvuRfOi.css",
-    "src": "/Users/a1/Projects/kz-game-deploy-6632fca2/src/city3d/fonts.css"
+    "src": "/Users/a1/Projects/kz-game-deploy-a319e778/src/city3d/fonts.css"
   },
   "_25b9d30183ad-DEJXOX25.js": {
     "file": "assets/25b9d30183ad-DEJXOX25.js",
@@ -1447,6 +1447,10 @@
     "file": "assets/transport-BSP2A5nd.js",
     "name": "transport"
   },
+  "_trip-BcL0UDbd.js": {
+    "file": "assets/trip-BcL0UDbd.js",
+    "name": "trip"
+  },
   "_ui-text-CfdRdcay.js": {
     "file": "assets/ui-text-CfdRdcay.js",
     "name": "ui-text"
@@ -1803,7 +1807,7 @@
     "src": "city3d-assets/street144/plaster_diff.webp"
   },
   "city3d.html": {
-    "file": "assets/city3d-5w8n6GGm.js",
+    "file": "assets/city3d-CbOnod9Q.js",
     "name": "city3d",
     "src": "city3d.html",
     "isEntry": true,
@@ -42120,7 +42124,7 @@
   },
   "src/city3d/fonts.css": {
     "file": "assets/fonts-CsvuRfOi.css",
-    "src": "/Users/a1/Projects/kz-game-deploy-6632fca2/src/city3d/fonts.css"
+    "src": "/Users/a1/Projects/kz-game-deploy-a319e778/src/city3d/fonts.css"
   },
   "src/city3d/frogs/plan.ts": {
     "file": "assets/plan-Bua6zU8I.js",
@@ -42309,7 +42313,7 @@
     ]
   },
   "src/city3d/main.ts": {
-    "file": "assets/main-DzVS90NA.js",
+    "file": "assets/main-DrbcZvm4.js",
     "name": "main",
     "src": "src/city3d/main.ts",
     "isDynamicEntry": true,
@@ -42356,6 +42360,7 @@
       "_companion-DAP6uiEO.js",
       "_spawn-BKhqiHfT.js",
       "_anchors-B1o-JuIw.js",
+      "_trip-BcL0UDbd.js",
       "_layout-_AVP4V0f.js",
       "_clock-BEfla71O.js",
       "_quality-BZaJfWod.js",
@@ -42395,6 +42400,7 @@
       "src/city3d/ui-text.ts",
       "src/city3d/flight/runtime.ts",
       "src/city3d/riding/runtime.ts",
+      "src/city3d/trips/runtime.ts",
       "src/city3d/frogs/words.ts",
       "virtual:kz-content/lemmas",
       "src/city3d/frogs/plan.ts",
@@ -43035,6 +43041,15 @@
       "_three.core-Dr4GvCLB.js",
       "_assets-Di3HKhKf.js",
       "_geometry-X4nSGV0G.js"
+    ]
+  },
+  "src/city3d/trips/runtime.ts": {
+    "file": "assets/runtime-C5D5Ga3v.js",
+    "name": "runtime",
+    "src": "src/city3d/trips/runtime.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_trip-BcL0UDbd.js"
     ]
   },
   "src/city3d/ui-text.ts": {
