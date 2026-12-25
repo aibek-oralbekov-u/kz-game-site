@@ -1,0 +1,1 @@
+var e={kk:`Бірге`,ru:`Вместе`};export{e as t};
