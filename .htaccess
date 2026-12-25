@@ -6,6 +6,24 @@
   </FilesMatch>
 </IfModule>
 
+# KZ-171: city models and data carry a content hash in the name, so a year in the cache is safe.
+# The directory is part of the rule: "asset-manifest.json" looks like a hashed name too.
+# Must stay below the no-cache block: the later section wins. "Header set" without "always" skips 404.
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/city3d/assets/[^/]+-([A-Za-z0-9_-]{8}|[0-9a-f]{12})\.(glb|json)$" KZ_CITY_HASHED
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(glb|json)$">
+    Header set Cache-Control "public, max-age=31536000, immutable" env=KZ_CITY_HASHED
+  </FilesMatch>
+</IfModule>
+# JSON is already compressed by the hosting; models are not.
+<IfModule mod_deflate.c>
+  <FilesMatch "\.glb$">
+    SetOutputFilter DEFLATE
+  </FilesMatch>
+</IfModule>
+
 # Retired standalone bookmarks use the same entry as the installed app.
 <IfModule mod_rewrite.c>
   RewriteEngine On

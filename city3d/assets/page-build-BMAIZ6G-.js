@@ -1,0 +1,1 @@
+function e(){let e=globalThis.document?.querySelector?.(`meta[name="kz-build"]`)?.content;return typeof e==`string`&&/^[a-z0-9]{1,128}$/.test(e)?e:void 0}export{e as t};
