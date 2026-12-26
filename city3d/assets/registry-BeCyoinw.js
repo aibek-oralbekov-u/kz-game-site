@@ -1,0 +1,1 @@
+var e=1024,t={sections:[],city:!1},n=(e,t,n)=>({key:e,maxBytes:t,normalize:n});function r(e,t,n,r={}){let i={};for(let a of t){let t=e[a.key];try{let e=a.normalize(t,n);e&&(i[a.key]=e)}catch(e){if(t===void 0)continue;console.error(`Save section ${a.key} cannot be read`,e),r[a.key]=t}}return i}export{n as i,e as n,r,t};

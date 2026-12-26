@@ -1,0 +1,1 @@
+export{t as createInteriorActor}from"./actor-d_UQrgHH.js";

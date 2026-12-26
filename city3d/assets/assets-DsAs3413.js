@@ -1,0 +1,1 @@
+export{n as box,r as disposeObjects,a as loadModel}from"./assets-CL9XaOj3.js";
