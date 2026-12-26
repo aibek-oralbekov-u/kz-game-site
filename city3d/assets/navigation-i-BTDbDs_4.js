@@ -1,0 +1,1 @@
+var e={review:{status:`draft`,source:`docs/KZ-73-i-texts.tsv`,note:`Draft UI copy; native-speaker review required.`},text:{qa:`QA`,nextStep:`Тапсырманың келесі қадамы`,issueQuest:`Тапсырма беру`,questNumber:`Тапсырма нөмірі`,summonFrog:`Бақаны шақыру`,addMoney:`Ақша +1000`,unavailable:`Бұл жердегі тапсырма әлі қолжетімсіз.`}};export{e as t};
