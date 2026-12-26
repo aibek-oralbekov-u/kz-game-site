@@ -1,7 +1,7 @@
 {
-  "/Users/a1/Projects/kz-game-deploy-7498273e/src/city3d/fonts.css": {
+  "/Users/a1/Projects/kz-game-deploy-2773a9ed/src/city3d/fonts.css": {
     "file": "assets/fonts-CsvuRfOi.css",
-    "src": "/Users/a1/Projects/kz-game-deploy-7498273e/src/city3d/fonts.css"
+    "src": "/Users/a1/Projects/kz-game-deploy-2773a9ed/src/city3d/fonts.css"
   },
   "_25b9d30183ad-DEJXOX25.js": {
     "file": "assets/25b9d30183ad-DEJXOX25.js",
@@ -213,14 +213,14 @@
       "_dom-D72rvURC.js"
     ]
   },
-  "_city-index-DbK-2xAX.js": {
-    "file": "assets/city-index-DbK-2xAX.js",
+  "_city-index-DSfgr_-c.js": {
+    "file": "assets/city-index-DSfgr_-c.js",
     "name": "city-index",
     "imports": [
-      "_district-loader-DY3rpZm5.js"
+      "_district-loader-CeZfAmXZ.js"
     ],
     "assets": [
-      "assets/index-Bh40JxRY.json"
+      "assets/index-CmYUs3mL.json"
     ]
   },
   "_clock-BEfla71O.js": {
@@ -347,8 +347,8 @@
       "src/play3d/street.ts"
     ]
   },
-  "_district-loader-DY3rpZm5.js": {
-    "file": "assets/district-loader-DY3rpZm5.js",
+  "_district-loader-CeZfAmXZ.js": {
+    "file": "assets/district-loader-CeZfAmXZ.js",
     "name": "district-loader",
     "imports": [
       "_map-DYW78WQh.js",
@@ -365,8 +365,8 @@
       "city3d/districts/south.json?url"
     ],
     "assets": [
-      "assets/home-p15zYARf.json",
-      "assets/startup-DUZHa6Ro.json"
+      "assets/home-DvbWAUeg.json",
+      "assets/startup-BZ94UHpT.json"
     ]
   },
   "_dom-D72rvURC.js": {
@@ -930,8 +930,8 @@
       "_routes-eZ2XyGow.js"
     ]
   },
-  "_open-CVxQnlhW.js": {
-    "file": "assets/open-CVxQnlhW.js",
+  "_open-CQ6YHem0.js": {
+    "file": "assets/open-CQ6YHem0.js",
     "name": "open",
     "imports": [
       "_scene2d-view-By-BWUaS.js",
@@ -1854,7 +1854,7 @@
     "src": "city3d-assets/street144/plaster_diff.webp"
   },
   "city3d.html": {
-    "file": "assets/city3d-CD8NEc-5.js",
+    "file": "assets/city3d-r3XvhvRt.js",
     "name": "city3d",
     "src": "city3d.html",
     "isEntry": true,
@@ -1886,93 +1886,93 @@
     "src": "city3d.webmanifest"
   },
   "city3d/districts/center.json": {
-    "file": "assets/center-BhbpwMq0.json",
+    "file": "assets/center-Ba311ay3.json",
     "src": "city3d/districts/center.json"
   },
   "city3d/districts/center.json?url": {
-    "file": "assets/center-CwC68Q9Y.js",
+    "file": "assets/center-EIiP0xbl.js",
     "name": "center",
     "src": "city3d/districts/center.json?url",
     "isDynamicEntry": true,
     "assets": [
-      "assets/center-BhbpwMq0.json"
+      "assets/center-Ba311ay3.json"
     ]
   },
   "city3d/districts/east.json": {
-    "file": "assets/east-fHD3mag8.json",
+    "file": "assets/east-BEmsRuUV.json",
     "src": "city3d/districts/east.json"
   },
   "city3d/districts/east.json?url": {
-    "file": "assets/east-C9QhKvDm.js",
+    "file": "assets/east-DwUzwmjU.js",
     "name": "east",
     "src": "city3d/districts/east.json?url",
     "isDynamicEntry": true,
     "assets": [
-      "assets/east-fHD3mag8.json"
+      "assets/east-BEmsRuUV.json"
     ]
   },
   "city3d/districts/north-west.json": {
-    "file": "assets/north-west-Bx4dQmA-.json",
+    "file": "assets/north-west-BSmeYZdk.json",
     "src": "city3d/districts/north-west.json"
   },
   "city3d/districts/north-west.json?url": {
-    "file": "assets/north-west-D3OFNivq.js",
+    "file": "assets/north-west-CW5rVu5H.js",
     "name": "north-west",
     "src": "city3d/districts/north-west.json?url",
     "isDynamicEntry": true,
     "assets": [
-      "assets/north-west-Bx4dQmA-.json"
+      "assets/north-west-BSmeYZdk.json"
     ]
   },
   "city3d/districts/north.json": {
-    "file": "assets/north-D3lAX-GN.json",
+    "file": "assets/north-6mMgGhTI.json",
     "src": "city3d/districts/north.json"
   },
   "city3d/districts/north.json?url": {
-    "file": "assets/north-Dei3maqR.js",
+    "file": "assets/north-DyVaut8P.js",
     "name": "north",
     "src": "city3d/districts/north.json?url",
     "isDynamicEntry": true,
     "assets": [
-      "assets/north-D3lAX-GN.json"
+      "assets/north-6mMgGhTI.json"
     ]
   },
   "city3d/districts/ring3.json": {
-    "file": "assets/ring3-D-sYU0Vc.json",
+    "file": "assets/ring3-CMQuaTN5.json",
     "src": "city3d/districts/ring3.json"
   },
   "city3d/districts/ring3.json?url": {
-    "file": "assets/ring3-0eKReood.js",
+    "file": "assets/ring3-sMSHt2ag.js",
     "name": "ring3",
     "src": "city3d/districts/ring3.json?url",
     "isDynamicEntry": true,
     "assets": [
-      "assets/ring3-D-sYU0Vc.json"
+      "assets/ring3-CMQuaTN5.json"
     ]
   },
   "city3d/districts/south.json": {
-    "file": "assets/south-DbfEMwFl.json",
+    "file": "assets/south-C7L7soOX.json",
     "src": "city3d/districts/south.json"
   },
   "city3d/districts/south.json?url": {
-    "file": "assets/south-DzUyvlwn.js",
+    "file": "assets/south-BtcnP3cF.js",
     "name": "south",
     "src": "city3d/districts/south.json?url",
     "isDynamicEntry": true,
     "assets": [
-      "assets/south-DbfEMwFl.json"
+      "assets/south-C7L7soOX.json"
     ]
   },
   "city3d/home.json": {
-    "file": "assets/home-p15zYARf.json",
+    "file": "assets/home-DvbWAUeg.json",
     "src": "city3d/home.json"
   },
   "city3d/index.json": {
-    "file": "assets/index-Bh40JxRY.json",
+    "file": "assets/index-CmYUs3mL.json",
     "src": "city3d/index.json"
   },
   "city3d/startup.json": {
-    "file": "assets/startup-DUZHa6Ro.json",
+    "file": "assets/startup-BZ94UHpT.json",
     "src": "city3d/startup.json"
   },
   "content/city3d/activities.json": {
@@ -42045,7 +42045,7 @@
     ]
   },
   "src/city3d/activities/post-courier.ts": {
-    "file": "assets/post-courier-Yr7QQUEx.js",
+    "file": "assets/post-courier-B__3EWrv.js",
     "name": "post-courier",
     "src": "src/city3d/activities/post-courier.ts",
     "isDynamicEntry": true,
@@ -42059,9 +42059,9 @@
       "_job-catalog-DOgual74.js",
       "_voiceover-CzK9ke91.js",
       "_preload-helper-CuXTKzP0.js",
+      "_25b9d30183ad-DEJXOX25.js",
       "_hud-f-w9htOc6r.js",
-      "_entry-DogPSE_o.js",
-      "_25b9d30183ad-DEJXOX25.js"
+      "_entry-DogPSE_o.js"
     ],
     "dynamicImports": [
       "src/city3d/voice.ts"
@@ -42139,12 +42139,12 @@
     ]
   },
   "src/city3d/city-index.ts": {
-    "file": "assets/city-index-BXLhjTPN.js",
+    "file": "assets/city-index-CFLGR0Tj.js",
     "name": "city-index",
     "src": "src/city3d/city-index.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_city-index-DbK-2xAX.js"
+      "_city-index-DSfgr_-c.js"
     ]
   },
   "src/city3d/comprehension-source.ts": {
@@ -42158,12 +42158,12 @@
     ]
   },
   "src/city3d/district-loader.ts": {
-    "file": "assets/district-loader-DdTeavuA.js",
+    "file": "assets/district-loader-BmDhHW5G.js",
     "name": "district-loader",
     "src": "src/city3d/district-loader.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_district-loader-DY3rpZm5.js"
+      "_district-loader-CeZfAmXZ.js"
     ]
   },
   "src/city3d/errands/runtime.ts": {
@@ -42234,7 +42234,7 @@
   },
   "src/city3d/fonts.css": {
     "file": "assets/fonts-CsvuRfOi.css",
-    "src": "/Users/a1/Projects/kz-game-deploy-7498273e/src/city3d/fonts.css"
+    "src": "/Users/a1/Projects/kz-game-deploy-2773a9ed/src/city3d/fonts.css"
   },
   "src/city3d/frogs/plan.ts": {
     "file": "assets/plan-Bua6zU8I.js",
@@ -42331,7 +42331,7 @@
     ]
   },
   "src/city3d/interiors/entry.ts": {
-    "file": "assets/entry-DpfVgAQ-.js",
+    "file": "assets/entry-DMhxNjay.js",
     "name": "entry",
     "src": "src/city3d/interiors/entry.ts",
     "isDynamicEntry": true,
@@ -42339,17 +42339,17 @@
       "_ui-text-CfdRdcay.js",
       "_catalog-3veWCB86.js",
       "_world-engine-CQrHTsds.js",
-      "_open-CVxQnlhW.js",
+      "_open-CQ6YHem0.js",
       "_interiors-d-tH_dkgbV.js"
     ]
   },
   "src/city3d/interiors/open.ts": {
-    "file": "assets/open-B_tedBkl.js",
+    "file": "assets/open-DVm4QhUk.js",
     "name": "open",
     "src": "src/city3d/interiors/open.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_open-CVxQnlhW.js"
+      "_open-CQ6YHem0.js"
     ]
   },
   "src/city3d/interiors/parking.ts": {
@@ -42439,7 +42439,7 @@
     ]
   },
   "src/city3d/main.ts": {
-    "file": "assets/main-DYsoEdWE.js",
+    "file": "assets/main-Dqkk6ZVp.js",
     "name": "main",
     "src": "src/city3d/main.ts",
     "isDynamicEntry": true,
@@ -42449,7 +42449,7 @@
       "_metrika-Do2S4tn5.js",
       "_three.module-CGMtZVEZ.js",
       "_lifetime-DW20yLi5.js",
-      "_district-loader-DY3rpZm5.js",
+      "_district-loader-CeZfAmXZ.js",
       "_district-Bos9AEbZ.js",
       "_places-BdQ7are-.js",
       "_store-B-jsBcFp.js",
@@ -42529,6 +42529,8 @@
       "src/city3d/interiors/open.ts",
       "src/city3d/scene2d-view.ts",
       "src/city3d/ui-text.ts",
+      "src/city3d/interiors/entry.ts",
+      "src/city3d/interior.ts",
       "src/city3d/calls/runtime.ts",
       "src/city3d/errands/runtime.ts",
       "src/city3d/flight/runtime.ts",
@@ -42562,7 +42564,6 @@
       "src/city3d/street144/ambience.ts",
       "src/city3d/quests/runtime.ts",
       "src/city3d/jump-animation.ts",
-      "src/city3d/interiors/entry.ts",
       "src/city3d/transport/runtime.ts",
       "src/city3d/interiors/transport.ts",
       "src/city3d/interiors/entrance-decor.ts",
@@ -42570,7 +42571,6 @@
       "src/city3d/props.ts",
       "src/city3d/vehicles/runtime.ts",
       "src/city3d/vehicles/crowd.ts",
-      "src/city3d/interior.ts",
       "virtual:kz-content/pack/magazin",
       "src/audio/recordings.ts"
     ],
@@ -42604,7 +42604,7 @@
     ]
   },
   "src/city3d/menu-view/map.ts": {
-    "file": "assets/map-DNif8sIg.js",
+    "file": "assets/map-BhQc1w5i.js",
     "name": "map",
     "src": "src/city3d/menu-view/map.ts",
     "isDynamicEntry": true,
@@ -42612,8 +42612,8 @@
       "_minimap-CvgxojIH.js",
       "_map-route-DWWwO2y7.js",
       "_spawn-BKhqiHfT.js",
-      "_district-loader-DY3rpZm5.js",
-      "_city-index-DbK-2xAX.js",
+      "_district-loader-CeZfAmXZ.js",
+      "_city-index-DSfgr_-c.js",
       "_ui-text-CfdRdcay.js",
       "_microphone-DlzDFHPl.js"
     ]
@@ -42674,7 +42674,7 @@
     ]
   },
   "src/city3d/menu-view/utility-sections.ts": {
-    "file": "assets/utility-sections-DWg5lMFD.js",
+    "file": "assets/utility-sections-DJtthh1J.js",
     "name": "utility-sections",
     "src": "src/city3d/menu-view/utility-sections.ts",
     "isDynamicEntry": true,

@@ -1,0 +1,1 @@
+var e=`/city3d/assets/center-Ba311ay3.json`;export{e as default};
