@@ -1,7 +1,7 @@
 {
-  "/Users/a1/Projects/kz-game-deploy-3ca2add1/src/city3d/fonts.css": {
+  "/Users/a1/Projects/kz-game-deploy-e7fb7e9a/src/city3d/fonts.css": {
     "file": "assets/fonts-CsvuRfOi.css",
-    "src": "/Users/a1/Projects/kz-game-deploy-3ca2add1/src/city3d/fonts.css"
+    "src": "/Users/a1/Projects/kz-game-deploy-e7fb7e9a/src/city3d/fonts.css"
   },
   "_25b9d30183ad-DEJXOX25.js": {
     "file": "assets/25b9d30183ad-DEJXOX25.js",
@@ -1846,7 +1846,7 @@
     "src": "city3d-assets/street144/plaster_diff.webp"
   },
   "city3d.html": {
-    "file": "assets/city3d-BcpzHX_I.js",
+    "file": "assets/city3d-CZdTnh69.js",
     "name": "city3d",
     "src": "city3d.html",
     "isEntry": true,
@@ -42158,7 +42158,7 @@
     ]
   },
   "src/city3d/errands/runtime.ts": {
-    "file": "assets/runtime-04yD1LTf.js",
+    "file": "assets/runtime-DYqdQUVq.js",
     "name": "runtime",
     "src": "src/city3d/errands/runtime.ts",
     "isDynamicEntry": true,
@@ -42225,7 +42225,7 @@
   },
   "src/city3d/fonts.css": {
     "file": "assets/fonts-CsvuRfOi.css",
-    "src": "/Users/a1/Projects/kz-game-deploy-3ca2add1/src/city3d/fonts.css"
+    "src": "/Users/a1/Projects/kz-game-deploy-e7fb7e9a/src/city3d/fonts.css"
   },
   "src/city3d/frogs/plan.ts": {
     "file": "assets/plan-Bua6zU8I.js",
@@ -42430,7 +42430,7 @@
     ]
   },
   "src/city3d/main.ts": {
-    "file": "assets/main-b_TBBV3J.js",
+    "file": "assets/main-bNIjqtXl.js",
     "name": "main",
     "src": "src/city3d/main.ts",
     "isDynamicEntry": true,
@@ -42853,7 +42853,7 @@
     ]
   },
   "src/city3d/quests/runtime.ts": {
-    "file": "assets/runtime-BoDAH3Hh.js",
+    "file": "assets/runtime-CccO3gV9.js",
     "name": "runtime",
     "src": "src/city3d/quests/runtime.ts",
     "isDynamicEntry": true,
