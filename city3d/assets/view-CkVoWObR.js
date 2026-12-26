@@ -1,0 +1,1 @@
+export{t as createInteriorPresentation}from"./view-DbBDZAs1.js";
