@@ -1,255 +1,102 @@
-const PREFIX = 'kz-game-shell-';
-const CACHE = `${PREFIX}640847e2b032`;
-const RUNTIME_CACHE = 'kz-game-runtime';
-const META_CACHE = 'kz-game-meta';
-const CURRENT_MANIFEST = '/current-asset-manifest.json';
-const PREVIOUS_MANIFEST = '/previous-asset-manifest.json';
-const cacheKey = value => { const url = new URL(value, self.location.origin); return url.origin + url.pathname; };
-const sameOrigin = value => new URL(value, self.location.origin).origin === self.location.origin;
-// KZ-30c: install reads the reduced manifest (no mp3/webp); the full one is fetched after activation.
-const PRECACHE_MANIFEST = '/precache-manifest.json';
-const FULL_MANIFEST = '/asset-manifest.json';
-const MEDIA = /\.(?:mp3|webp|glb)$/i;
-// KZ-40e: background loops (public/ambience, names without a build hash) — runtime cache on first play; not listed in any
-// manifest, so the activation of the next build prunes them with the other unlisted media and they are fetched again.
-const ambience = path => path.startsWith('/ambience/') && /\.mp3$/i.test(path);
-const PRECACHE = ['/', '/index.html', '/manifest.webmanifest', PRECACHE_MANIFEST, '/voice-engine/'];
-const localRequest = path => new Request(path, { cache: 'reload', credentials: 'omit', mode: 'same-origin', redirect: 'error' });
-const accepted = response => response.status === 200 && (response.type === 'basic' || response.type === 'default');
-const buildFiles = manifest => new Set(Object.values(manifest).map(entry => entry.file).filter(Boolean));
-const legacyEntrance = pathname => /^\/(?:classic|2d)(?:\.html|\/(?:index\.html)?)?$/i.test(pathname);
-const rootEntrance = pathname => pathname === '/' || pathname === '/index.html';
-// Same build: every file of the reduced manifest is listed in the other one (reduced or full).
-const sameBuild = (reduced, other) => { const files = buildFiles(other); return [...buildFiles(reduced)].every(file => files.has(file)); };
-const assetPaths = manifests => {
-  const paths = new Set();
-  for (const manifest of manifests) {
-    for (const entry of Object.values(manifest)) {
-      for (const path of [entry.file, ...(entry.css || []), ...(entry.assets || [])].filter(Boolean)) {
-        const url = new URL(path, self.location.origin);
-        if (sameOrigin(url) && url.pathname.startsWith('/assets/')) paths.add(cacheKey(url));
-      }
-    }
-  }
-  return paths;
-};
-const previousShell = manifest => {
-  if (!manifest['src/classic.ts']) return manifest;
-  const shell = {};
-  const collect = key => {
-    if (Object.hasOwn(shell, key) || !Object.hasOwn(manifest, key)) return;
-    const entry = manifest[key];
-    shell[key] = entry;
-    for (const imported of [...entry.imports || [], ...entry.dynamicImports || []]) collect(imported);
-  };
-  for (const key of ['index.html', 'voice-test.html', 'voice-engine.html']) collect(key);
-  return shell;
-};
+// KZ-199: the city opens from the cache (docs/KZ-ARCHITECTURE/TARGET.md §4.8). The emergency replacement of this file is sw-off.js.
+// This worker downloads nothing by itself: it keeps what the page has asked for. The page (src/ui/register-game-worker.ts)
+// saves its own document when all its files are in place, and removes the files of the builds nobody uses.
+const FILES = 'kz-game-files'; // One cache for all builds: the name of a file carries the hash of its content.
+const CITY = '/city3d/city3d.html';
+const WAIT = 3000;
+// Everything that is neither a page of this list nor a file with a hash goes past the worker:
+// /api, /admin, build.json, release.json, VERSION, sw.js, the lists of files, the voice model, the landing page.
+const PAGES = { '/': '/', '/index.html': '/', '/voice-engine/': '/voice-engine/', '/voice-engine.html': '/voice-engine/', [CITY]: CITY };
+const HASHED = /^\/(?:city3d\/)?assets\/[^/]+-(?:[\w-]{8}|[0-9a-f]{12})\.\w+$/;
+const VIDEO = /\.(?:mp4|webm)$/i;
 
-self.addEventListener('install', event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE);
-    await cache.addAll(PRECACHE.map(localRequest));
-    const response = await cache.match(PRECACHE_MANIFEST);
-    const manifest = await response.json();
-    const assets = new Set();
-    const visited = new Set();
-    const add = path => {
-      const url = new URL(path, self.location.origin);
-      if (!sameOrigin(url) || !url.pathname.startsWith('/assets/')) throw new Error('Nonlocal build asset');
-      if (!MEDIA.test(url.pathname)) assets.add(url.href);
-    };
-    const collect = (key, jsOnly = false) => {
-      const visit = `${jsOnly}:${key}`;
-      if (visited.has(visit)) return;
-      visited.add(visit);
-      const entry = manifest[key];
-      if (!entry) throw new Error('Missing build import');
-      for (const path of [entry.file, ...(jsOnly ? [] : entry.css || [])].filter(Boolean)) {
-        if (jsOnly && !/\.m?js$/i.test(new URL(path, self.location.origin).pathname)) continue;
-        add(path);
-      }
-      for (const imported of entry.imports || []) collect(imported, jsOnly);
-    };
-    // The hub boots offline from its JS and its world texts (json); its images stay in runtime.
-    for (const [key, entry] of Object.entries(manifest)) {
-      if (entry.isEntry && key !== 'voice-test.html') collect(key);
-      if (entry.isHub) {
-        collect(key, true);
-        for (const path of entry.assets || []) if (/\.json$/i.test(new URL(path, self.location.origin).pathname)) add(path);
-      }
-    }
-    await cache.addAll([...assets].map(localRequest));
-    await self.skipWaiting();
-  })());
-});
-self.addEventListener('activate', event => {
-  const activation = (async () => {
-    try {
-      const shell = await caches.open(CACHE);
-      const response = await shell.match(PRECACHE_MANIFEST);
-      if (!response) return;
-      const current = await response.clone().json();
-      const meta = await caches.open(META_CACHE);
-      const oldCaches = [];
-      for (const key of await caches.keys()) {
-        if ((key.startsWith(PREFIX) && key !== CACHE) || /^kz-game-v\d+$/.test(key)) {
-          oldCaches.push({ key, cache: await caches.open(key) });
-        }
-      }
-      const active = await meta.match(CURRENT_MANIFEST);
-      let stored = active;
-      // Before the split into shell/runtime, the active manifest lived in kz-game-vN.
-      if (!stored) {
-        for (const { cache } of oldCaches) {
-          const manifest = await cache.match(FULL_MANIFEST) || await cache.match(PRECACHE_MANIFEST);
-          if (manifest) stored = manifest;
-        }
-      }
-      let previous = await meta.match(PREVIOUS_MANIFEST);
-      // Repeating activation must not rotate the previous version away (nor drop a fetched full manifest).
-      const rotate = stored && !sameBuild(current, await stored.clone().json());
-      if (rotate) {
-        previous = stored;
-        await meta.put(PREVIOUS_MANIFEST, stored.clone());
-      }
-      if (!active || rotate) await meta.put(CURRENT_MANIFEST, response.clone());
-      const prior = previous ? await previous.clone().json() : {};
-      const previousManifest = previousShell(prior);
-      const retiresClassic = !!prior['src/classic.ts'] && !current['src/classic.ts'];
-      const runtime = await caches.open(RUNTIME_CACHE);
-      const visitedPacks = [];
-      for (const [key, entry] of Object.entries(previousManifest)) {
-        if (key.startsWith('virtual:kz-content/pack/') && current[key] && current[key].file !== entry.file && await runtime.match(cacheKey(entry.file))) visitedPacks.push(key);
-      }
-      // mp3/webp are listed only in the full manifest: they are pruned after it is fetched.
-      const retained = assetPaths([current, previousManifest]);
-      const keep = path => retained.has(path) || MEDIA.test(new URL(path).pathname);
-      for (const request of await runtime.keys()) if (!keep(cacheKey(request.url))) await runtime.delete(request);
-      for (const { key, cache } of oldCaches) {
-        // Preserve downloaded images and the previous shell's JS/CSS before deletion.
-        for (const request of await cache.keys()) {
-          if (!keep(cacheKey(request.url)) || await runtime.match(cacheKey(request.url))) continue;
-          const cached = await cache.match(cacheKey(request.url));
-          if (cached) await runtime.put(cacheKey(request.url), cached);
-        }
-        await caches.delete(key);
-      }
-      return { current, meta, previousManifest, runtime, visitedPacks, refreshEntrance: !!rotate, retiresClassic };
-    } finally { await self.clients.claim(); }
-  })();
-  event.waitUntil(activation);
-  // Best effort after activation: do not hold up fetch events or extend waitUntil.
-  void activation.then(async state => {
-    if (!state) return;
-    const { current, meta, previousManifest, runtime, visitedPacks } = state;
-    // QA-243: an old cached entry may run JS that predates automatic updates.
-    // Retiring Classic also refreshes its routed tabs. The city and voice tabs stay open.
-    if (state.refreshEntrance) {
-      for (const client of await self.clients.matchAll({ type: 'window' })) {
-        const url = new URL(client.url);
-        if ((rootEntrance(url.pathname) && (!url.hash || state.retiresClassic)) || (state.retiresClassic && legacyEntrance(url.pathname))) {
-          try { await client.navigate(client.url); } catch { /* A closed tab needs no refresh. */ }
-        }
-      }
-    }
-    let full;
-    try {
-      const response = await fetch(localRequest(FULL_MANIFEST));
-      if (accepted(response)) {
-        const manifest = await response.clone().json();
-        // A newer deployment between install and activation must not decide what this version keeps.
-        if (sameBuild(current, manifest)) {
-          full = manifest;
-          await meta.put(CURRENT_MANIFEST, response);
-        }
-      }
-    } catch { /* Offline: media stays until a later activation can list it. */ }
-    if (full) {
-      const retained = assetPaths([full, previousManifest]);
-      for (const request of await runtime.keys()) {
-        const path = cacheKey(request.url);
-        if (MEDIA.test(new URL(path).pathname) && !retained.has(path)) await runtime.delete(request);
-      }
-    }
-    const source = full || current;
-    const paths = new Set();
-    const visited = new Set();
-    const add = (path, extension) => {
-      const url = new URL(path, self.location.origin);
-      if (sameOrigin(url) && url.pathname.startsWith('/assets/') && extension.test(url.pathname)) paths.add(cacheKey(url));
-    };
-    const collect = key => {
-      if (visited.has(key)) return;
-      visited.add(key);
-      const entry = source[key];
-      if (!entry) return;
-      if (entry.file) add(entry.file, /\.m?js$/i);
-      for (const path of entry.css || []) add(path, /\.css$/i);
-      // World texts (assets/<loc>-texts-*.json) are fetched by the pack: refresh them with its images.
-      for (const path of entry.assets || []) add(path, /\.(?:webp|json)$/i);
-      for (const imported of entry.imports || []) collect(imported);
-    };
-    for (const key of visitedPacks) collect(key);
-    for (const path of paths) {
-      try {
-        if (await runtime.match(path)) continue;
-        const response = await fetch(localRequest(path));
-        if (accepted(response)) await runtime.put(path, response);
-      } catch { /* Offline packages can be fetched on a later visit. */ }
-    }
-  }).catch(() => {});
-});
-self.addEventListener('fetch', event => {
-  const request = event.request;
-  if (request.method !== 'GET' || !sameOrigin(request.url)) return;
-  const url = new URL(request.url);
-  // Accounting and owner pages must always go directly to the server, even offline.
-  if (/^\/(?:api|admin)(?:\/|$)/.test(url.pathname)) return;
-  const navigation = request.mode === 'navigate';
-  if (navigation && legacyEntrance(url.pathname)) {
-    const entry = new URL(`/${url.search}`, url);
-    entry.searchParams.set('entry', 'game');
-    event.respondWith(Response.redirect(entry.href));
-    return;
+const sameOrigin = value => new URL(value).origin === self.location.origin;
+// <audio> and <img> always say "include" together with "no-cors"; only an explicit request with credentials is personal.
+const personal = request => request.headers.has('Authorization') || (request.credentials === 'include' && request.mode !== 'no-cors');
+const whole = response => response.status === 200 && !response.redirected && (response.type === 'basic' || response.type === 'default');
+// A stub of the hosting instead of a file must not stay in the cache for ever.
+const isPage = response => /^text\/html/i.test(response.headers.get('Content-Type') || '');
+
+// Without the cache (no space, private mode, broken storage) the game works from the network.
+async function find(key) {
+  try { return await (await caches.open(FILES)).match(key); } catch { return undefined; }
+}
+async function store(key, response) {
+  try { await (await caches.open(FILES)).put(key, response); } catch { /* The player already has the answer of the network. */ }
+}
+// Asked without credentials: only a common answer may be kept for everybody.
+const anonymous = (key, options) => new Request(key, { credentials: 'omit', mode: 'same-origin', redirect: 'error', ...options });
+/** Keeps a page for a launch without the network. A transition carries credentials, so its answer (shown) is never kept, only compared:
+ *  while the saved page is the same, nothing is asked. A new or changed page is asked for once more, anonymously. */
+async function keepPage(key, shown) {
+  try {
+    const cache = await caches.open(FILES), saved = await cache.match(key);
+    if (saved && await saved.text() === await shown.text()) return;
+    const response = await fetch(anonymous(key, { cache: 'no-store' }));
+    if (whole(response) && isPage(response)) await cache.put(key, response);
+  } catch { /* No network or no space: the page saved before stays. */ }
+}
+
+/** A piece of a whole file: a player of sound asks for pieces, and a cache cannot keep them. */
+async function cut(response, range) {
+  const body = await response.blob(), { size } = body;
+  const type = response.headers.get('Content-Type') || 'application/octet-stream';
+  const [, from = '', to = ''] = /^bytes=(\d*)-(\d*)$/.exec(range.trim()) || [];
+  const start = from ? Number(from) : size - Math.min(size, Number(to));
+  const end = from && to ? Math.min(Number(to), size - 1) : size - 1;
+  if ((!from && !to) || start > end) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  return new Response(body.slice(start, end + 1, type), { status: 206, headers: {
+    'Content-Type': type, 'Content-Length': String(end - start + 1), 'Content-Range': `bytes ${start}-${end}/${size}`, 'Accept-Ranges': 'bytes',
+  } });
+}
+
+async function file(event, key) {
+  const { request } = event, range = request.headers.get('Range');
+  let response = await find(key);
+  if (!response) {
+    // A film starts before it is loaded whole: its pieces come from the network until the page has saved it.
+    if (range && VIDEO.test(key)) return fetch(request);
+    response = await fetch(anonymous(key)); // Without Range as well: only a whole file may be kept.
+    if (whole(response) && !isPage(response)) event.waitUntil(store(key, response.clone()));
   }
-  const cityEntrance = navigation && url.pathname === '/city3d/city3d.html';
-  // Only the installed city's document can use the offline entrance. Its assets
-  // and the root's programmatic availability probe always go to the network.
-  if (!cityEntrance && (url.pathname === '/city3d' || url.pathname === '/city3d.html' || url.pathname.startsWith('/city3d/'))) return;
-  if (navigation && (url.pathname === '/voice-test' || url.pathname.startsWith('/voice-test/') || url.pathname === '/voice-test.html')) return;
-  if (!navigation && !PRECACHE.includes(url.pathname) && !url.pathname.startsWith('/assets/') && !ambience(url.pathname)) return;
-  if (!navigation && (request.credentials === 'include' || request.headers.has('Authorization'))) return;
-  event.respondWith((async () => {
-    const shell = await caches.open(CACHE);
-    const runtime = await caches.open(RUNTIME_CACHE);
-    const engineNavigation = navigation && (url.pathname === '/voice-engine/' || url.pathname === '/voice-engine.html');
-    const cached = await shell.match(navigation ? (engineNavigation ? '/voice-engine/' : '/') : cacheKey(url)) || (!navigation && await runtime.match(cacheKey(url)));
-    // KZ-83-B / QA-243: deployed HTML wins on the very first navigation.
-    // Keep the installed HTML intact for a coherent offline shell/import graph.
-    if (navigation) {
-      let timer;
-      try {
-        const response = await Promise.race([
-          fetch(new Request(request, { cache: 'no-store' })),
-          new Promise(resolve => { timer = setTimeout(() => resolve(null), 3000); }),
-        ]);
-        if (cityEntrance && response) return response.status === 503 && cached ? cached : response;
-        return response && accepted(response) ? response : cached || Response.error();
-      } catch { return cached || Response.error(); }
-      finally { clearTimeout(timer); }
-    }
-    if (cached) return cached;
-    try {
-      // Static assets are downloaded without credentials and cached only after inspection.
-      const response = await fetch(new Request(request, { credentials: 'omit', mode: 'same-origin', redirect: 'error' }));
-      if (response.status === 200 && (response.type === 'basic' || response.type === 'default')) {
-        const cache = url.pathname.startsWith('/assets/') || ambience(url.pathname) ? runtime : shell;
-        try { await cache.put(cacheKey(url), response.clone()); } catch { /* Return the network response even if caching fails. */ }
-      }
+  return range && response.status === 200 ? cut(response, range) : response;
+}
+
+/** The network first, as the site decides which build is current; the saved page only when the network fails or is slow. */
+async function page(event, key, search) {
+  const city = key === '/voice-engine/' ? undefined : await find(CITY);
+  // Without the network the entrance could only advise to connect: it leads to the saved city.
+  const saved = key === '/' && city ? Response.redirect(new URL(CITY + search, self.location.origin).href)
+    : key === CITY && city ? city : await find(key === CITY ? '/' : key);
+  let timer;
+  try {
+    const network = fetch(new Request(event.request, { cache: 'no-store' }));
+    // The wait is limited only when there is something to show instead.
+    const response = await (saved ? Promise.race([network, new Promise(resolve => { timer = setTimeout(resolve, WAIT); })]) : network);
+    if (response && (response.status < 500 || !saved)) {
+      // The page of the city saves itself, together with its files.
+      if (key !== CITY && whole(response)) event.waitUntil(keepPage(key, response.clone()));
       return response;
-    } catch {
-      return Response.error();
     }
-  })());
+  } catch (error) { if (!saved) throw error; }
+  finally { clearTimeout(timer); }
+  return saved;
+}
+
+self.addEventListener('install', event => { event.waitUntil(self.skipWaiting()); });
+self.addEventListener('activate', event => { event.waitUntil(self.clients.claim()); });
+self.addEventListener('fetch', event => {
+  const { request } = event;
+  if (request.method !== 'GET' || !sameOrigin(request.url)) return;
+  const { pathname, search } = new URL(request.url);
+  if (request.mode === 'navigate') {
+    if (Object.hasOwn(PAGES, pathname)) event.respondWith(page(event, PAGES[pathname], search));
+  } else if (HASHED.test(pathname) && !personal(request)) event.respondWith(file(event, self.location.origin + pathname));
+});
+// The page removes old files only when no other tab can need them; only a worker sees all the tabs.
+self.addEventListener('message', event => {
+  if (event.data !== 'kz-alone') return;
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(tabs => {
+    event.ports[0].postMessage(tabs.filter(tab => tab.frameType !== 'nested').length === 1);
+  }));
 });
