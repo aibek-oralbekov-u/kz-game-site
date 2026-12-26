@@ -1,7 +1,7 @@
 {
-  "/Users/a1/Projects/kz-game-deploy-a37fb27d/src/city3d/fonts.css": {
+  "/Users/a1/Projects/kz-game-deploy-3ca2add1/src/city3d/fonts.css": {
     "file": "assets/fonts-CsvuRfOi.css",
-    "src": "/Users/a1/Projects/kz-game-deploy-a37fb27d/src/city3d/fonts.css"
+    "src": "/Users/a1/Projects/kz-game-deploy-3ca2add1/src/city3d/fonts.css"
   },
   "_25b9d30183ad-DEJXOX25.js": {
     "file": "assets/25b9d30183ad-DEJXOX25.js",
@@ -1846,7 +1846,7 @@
     "src": "city3d-assets/street144/plaster_diff.webp"
   },
   "city3d.html": {
-    "file": "assets/city3d-Dh59Z-fr.js",
+    "file": "assets/city3d-BcpzHX_I.js",
     "name": "city3d",
     "src": "city3d.html",
     "isEntry": true,
@@ -42225,7 +42225,7 @@
   },
   "src/city3d/fonts.css": {
     "file": "assets/fonts-CsvuRfOi.css",
-    "src": "/Users/a1/Projects/kz-game-deploy-a37fb27d/src/city3d/fonts.css"
+    "src": "/Users/a1/Projects/kz-game-deploy-3ca2add1/src/city3d/fonts.css"
   },
   "src/city3d/frogs/plan.ts": {
     "file": "assets/plan-Bua6zU8I.js",
@@ -42430,7 +42430,7 @@
     ]
   },
   "src/city3d/main.ts": {
-    "file": "assets/main-BWeRni8s.js",
+    "file": "assets/main-b_TBBV3J.js",
     "name": "main",
     "src": "src/city3d/main.ts",
     "isDynamicEntry": true,
@@ -42440,7 +42440,6 @@
       "_metrika-Do2S4tn5.js",
       "_three.module-CGMtZVEZ.js",
       "_lifetime-DW20yLi5.js",
-      "_focus-BIO7jYe9.js",
       "_district-loader-DY3rpZm5.js",
       "_district-Bos9AEbZ.js",
       "_places-BdQ7are-.js",
@@ -42463,6 +42462,9 @@
       "_voice-u0V_9gme.js",
       "_hud-f-w9htOc6r.js",
       "_qa-DzGrkznn.js",
+      "_preload-helper-CuXTKzP0.js",
+      "_render-recovery-CMRhGvDV.js",
+      "_focus-BIO7jYe9.js",
       "_traffic-BwEztjum.js",
       "_shop-BNjpyJ6h.js",
       "_prompt-CMQLf3HV.js",
@@ -42471,7 +42473,6 @@
       "_three.core-Dr4GvCLB.js",
       "_inert-DvSrWdZM.js",
       "_street-segments-CV4gQaib.js",
-      "_render-recovery-CMRhGvDV.js",
       "_people-CFANcDNa.js",
       "_companion-DAP6uiEO.js",
       "_spawn-BKhqiHfT.js",
@@ -42481,7 +42482,6 @@
       "_clock-BEfla71O.js",
       "_quality-BZaJfWod.js",
       "_pack-loader-CaJUsAbS.js",
-      "_preload-helper-CuXTKzP0.js",
       "_input-D2CrH6rp.js",
       "_types-BzEqoCU7.js",
       "_types-C8ZaJq_E.js",
@@ -42514,6 +42514,8 @@
       "_email-gate-copy-CpDsAxwW.js"
     ],
     "dynamicImports": [
+      "src/city3d/navigation/qa-map.ts",
+      "src/city3d/feedback/panel.ts",
       "src/city3d/interiors/open.ts",
       "src/city3d/scene2d-view.ts",
       "src/city3d/ui-text.ts",
@@ -42548,9 +42550,7 @@
       "src/city3d/street144/scene.ts",
       "src/city3d/street144/fleet162.ts",
       "src/city3d/street144/ambience.ts",
-      "src/city3d/feedback/panel.ts",
       "src/city3d/quests/runtime.ts",
-      "src/city3d/navigation/qa-map.ts",
       "src/city3d/jump-animation.ts",
       "src/city3d/interiors/entry.ts",
       "src/city3d/transport/runtime.ts",
