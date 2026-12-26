@@ -1,0 +1,1 @@
+import{r as e}from"./places-DUGNIvxV.js";function t(t,n,r){return{destinations:t.places.filter(t=>e.get(t.id)?.kind!==`ride`),open:n,street:r}}export{t as worldTransportBridge};

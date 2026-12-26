@@ -1,0 +1,1 @@
+export{t as buildInterior}from"./room-D7MmlCJP.js";

@@ -1,0 +1,1 @@
+export{t as createInteriorPresentation}from"./view-BYO_GL1L.js";

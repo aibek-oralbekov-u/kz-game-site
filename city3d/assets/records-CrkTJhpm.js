@@ -1,0 +1,1 @@
+function e(e,t,n){return(t=>{if(!t.length)throw Error(`No records in ${e}`);return t.map(([e,t])=>[e.slice(e.lastIndexOf(`/`)+1,-3),t])})(Object.entries(n()))}export{e as t};
