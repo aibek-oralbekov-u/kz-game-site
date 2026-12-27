@@ -1,0 +1,1 @@
+export{t as createInteriorPresentation}from"./view-BQ__Cge4.js";
