@@ -1,0 +1,1 @@
+export{t as uiText}from"./ui-text-DlRExJnn.js";
