@@ -1,0 +1,1 @@
+export{t as buildInterior}from"./room-DxF0of-0.js";
